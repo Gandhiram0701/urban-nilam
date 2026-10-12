@@ -2,6 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import PillButton from "@/components/PillButton";
+import { fireEvent } from "@/lib/analytics";
 
 interface Props {
   projectTypes?: string[];
@@ -48,6 +49,7 @@ export default function ContactForm({
           body: JSON.stringify(data),
         });
         if (!res.ok) throw new Error("Form submission failed");
+        fireEvent("enquiry_submit", { source: "contact-form", projectType: data.projectType });
         reset();
         return;
       } catch (err) {
@@ -56,6 +58,7 @@ export default function ContactForm({
       }
     }
     // Wave 2 fallback — no Formspree endpoint yet.
+    fireEvent("enquiry_submit", { source: "contact-form-fallback", projectType: data.projectType });
     alert("Thanks — we'll be in touch within one working day.");
     reset();
   };

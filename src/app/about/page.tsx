@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import {
   getSiteSettings,
   getServices,
   getPillars,
 } from "@/lib/content";
 import { paragraphsToPortableText } from "@/types";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "About",
+  description:
+    "Urban Nilam is a Tamil Nadu real estate studio. Plotted developments, villa communities and select commercial projects — built on the quiet discipline of doing the paperwork first.",
+  path: "/about",
+});
 import AboutHero from "@/components/about/AboutHero";
 import StoryBlock from "@/components/about/StoryBlock";
 import FounderQuote from "@/components/about/FounderQuote";

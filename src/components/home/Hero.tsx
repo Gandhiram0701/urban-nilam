@@ -17,8 +17,12 @@ export default function Hero({ foundedYear }: Props) {
   return (
     <section className="pt-[100px] pb-5 px-10 max-md:px-5 max-md:pt-14">
       <div className="max-w-content-max mx-auto">
-        {/* Coordinate bar — hidden ≤480 (design.md §10) */}
-        <div className="grid grid-cols-4 gap-10 border-b border-espresso/15 pb-5 mb-14 max-[480px]:hidden">
+        {/*
+         * Coordinate bar. Design.md says ≤480 hidden; in practice the 4-col
+         * grid also wraps badly between 481–768. Hide outright below 768 and
+         * keep the clean editorial look on tablet+desktop.
+         */}
+        <div className="grid grid-cols-4 gap-10 border-b border-espresso/15 pb-5 mb-14 max-md:hidden">
           {COORD_BAR.map((label, i) => (
             <div
               key={label}

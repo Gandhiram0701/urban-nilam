@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { getSiteSettings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactInfo from "@/components/contact/ContactInfo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "The quickest way is to WhatsApp us. Send a note and we'll reply within one working day.",
+  path: "/contact",
+});
 
 /** +919841296576 → "+91 98412 96576" (10-digit split 5+5 after country code). */
 function formatIndianPhone(raw: string): string {
