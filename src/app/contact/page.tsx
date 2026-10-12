@@ -1,10 +1,36 @@
-export default function ContactPage() {
+import { getSiteSettings } from "@/lib/content";
+import ContactHero from "@/components/contact/ContactHero";
+import ContactForm from "@/components/contact/ContactForm";
+import ContactInfo from "@/components/contact/ContactInfo";
+
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+  const whatsappDigits = settings.whatsapp.replace(/\D/g, "");
+  // Display the WhatsApp number with the Indian format "+91 98412 96576".
+  const whatsappDisplay = settings.whatsapp;
+
   return (
-    <section className="px-10 py-24 max-w-[1440px] mx-auto">
-      <div className="eyebrow opacity-55 mb-6">[PLACEHOLDER · CONTACT]</div>
-      <h1 className="serif text-[72px] leading-[0.9] tracking-[-0.04em] max-md:text-[28px]">
-        The quickest way <span className="italic opacity-55">is to WhatsApp us.</span>
-      </h1>
-    </section>
+    <>
+      <ContactHero
+        whatsappDigits={whatsappDigits}
+        whatsappDisplay={whatsappDisplay}
+        phone={settings.phone}
+      />
+      <section className="px-10 pb-24 max-w-content-max mx-auto max-md:px-5">
+        <div className="grid grid-cols-[1.2fr_1fr] gap-[100px] items-start max-md:grid-cols-1 max-md:gap-10">
+          <ContactForm
+            footnote="We reply within one working day."
+            formspreeEndpoint={undefined /* wire in session 7 */}
+          />
+          <ContactInfo
+            address={settings.headOfficeAddress || "Coimbatore, Tamil Nadu"}
+            phone={settings.phone}
+            whatsappDisplay={whatsappDisplay}
+            email={settings.email}
+            offices={settings.offices}
+          />
+        </div>
+      </section>
+    </>
   );
 }

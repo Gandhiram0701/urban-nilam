@@ -1,6 +1,21 @@
-import { getProjectBySlug, getProjectSlugs } from "@/lib/content";
 import { notFound } from "next/navigation";
-import Writeup from "@/components/Writeup";
+import {
+  getProjectBySlug,
+  getProjectSlugs,
+  getSiteSettings,
+  getDefaultConnectivity,
+  getDefaultAmenities,
+} from "@/lib/content";
+import DetailHero from "@/components/detail/DetailHero";
+import SidebarNav from "@/components/detail/SidebarNav";
+import OverviewBlock from "@/components/detail/OverviewBlock";
+import LiveInventory from "@/components/detail/LiveInventory";
+import GalleryAccordion from "@/components/detail/GalleryAccordion";
+import MasterPlan from "@/components/detail/MasterPlan";
+import AmenitiesGrid from "@/components/detail/AmenitiesGrid";
+import LocationMap from "@/components/detail/LocationMap";
+import WriteupSection from "@/components/detail/WriteupSection";
+import EnquireCTA from "@/components/detail/EnquireCTA";
 
 export async function generateStaticParams() {
   const slugs = await getProjectSlugs();
@@ -13,19 +28,40 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const [project, settings, defaultConnectivity, defaultAmenities] = await Promise.all([
+    getProjectBySlug(slug),
+    getSiteSettings(),
+    getDefaultConnectivity(),
+    getDefaultAmenities(),
+  ]);
   if (!project) notFound();
 
+  const connectivity =
+    project.connectivity && project.connectivity.length > 0
+      ? project.connectivity
+      : defaultConnectivity;
+  const amenities =
+    project.amenities && project.amenities.length > 0 ? project.amenities : defaultAmenities;
+  const whatsappDigits = settings.whatsapp.replace(/\D/g, "");
+
   return (
-    <section className="px-10 py-24 max-w-[1440px] mx-auto">
-      <div className="eyebrow opacity-55 mb-6">[PLACEHOLDER · DETAIL]</div>
-      <h1 className="serif text-[64px] leading-[0.9] tracking-[-0.035em] max-md:text-[26px]">
-        {project.name}
-      </h1>
-      <p className="font-body text-[18px] opacity-78 mt-6">{project.location}</p>
-      <div className="mt-10">
-        <Writeup blocks={project.body} />
-      </div>
-    </section>
+    <>
+      <DetailHero project={project} />
+      <section className="px-10 pb-20 max-w-content-max mx-auto max-md:px-5">
+        <div className="grid grid-cols-[240px_1fr] gap-[100px] max-md:grid-cols-1 max-md:gap-6">
+          <SidebarNav />
+          <div>
+            <OverviewBlock project={project} />
+            <LiveInventory project={project} />
+            <GalleryAccordion project={project} />
+            <MasterPlan project={project} />
+            <AmenitiesGrid amenities={amenities} />
+            <LocationMap project={project} connectivity={connectivity} />
+            <WriteupSection project={project} />
+            <EnquireCTA project={project} whatsappDigits={whatsappDigits} />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
