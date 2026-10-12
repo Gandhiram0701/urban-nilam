@@ -1,13 +1,15 @@
 import WhatsAppIcon from "./icons/WhatsAppIcon";
-import { siteSettings } from "@/data/site-settings";
+
+interface Props {
+  whatsappDigits: string;
+}
 
 /** Sticky brass pill — design.md §5.7. */
-export default function WhatsAppFAB() {
-  const number = siteSettings.whatsapp.replace(/\D/g, "");
-  if (!number) return null;
+export default function WhatsAppFAB({ whatsappDigits }: Props) {
+  if (!whatsappDigits) return null;
   return (
     <a
-      href={`https://wa.me/${number}`}
+      href={`https://wa.me/${whatsappDigits}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp Urban Nilam"

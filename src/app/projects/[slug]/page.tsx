@@ -1,10 +1,10 @@
-import { projects } from "@/data/projects";
+import { getProjectBySlug, getProjectSlugs } from "@/lib/content";
 import { notFound } from "next/navigation";
+import Writeup from "@/components/Writeup";
 
-export function generateStaticParams() {
-  return projects
-    .filter((p) => p.slug) // skip empty placeholder slots
-    .map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const slugs = await getProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export default async function ProjectDetailPage({
@@ -13,7 +13,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
   return (
@@ -23,6 +23,9 @@ export default async function ProjectDetailPage({
         {project.name}
       </h1>
       <p className="font-body text-[18px] opacity-78 mt-6">{project.location}</p>
+      <div className="mt-10">
+        <Writeup blocks={project.body} />
+      </div>
     </section>
   );
 }

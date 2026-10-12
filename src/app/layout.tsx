@@ -6,6 +6,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 import PageTransition from "@/components/PageTransition";
+import { getSiteSettings } from "@/lib/content";
+import { pickNavbarProps, pickFooterProps, pickFabProps } from "@/lib/layoutProps";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -28,13 +30,18 @@ const spaciloMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Urban Nilam — Land, considered.",
+  title: "Urban Nilam — Foundation for generations.",
   description:
     "Urban Nilam — plotted developments across Coimbatore and Chennai. Every plot cleared on paper before it's cleared for sale.",
   metadataBase: new URL("https://urbannilam.com"),
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const settings = await getSiteSettings();
   return (
     <html
       lang="en"
@@ -42,12 +49,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-screen flex flex-col font-body bg-ivory text-espresso antialiased">
         <PageTransition />
-        <Navbar />
-        {/* Nav spacer — matches 76px nav height (design.md §4) */}
+        <Navbar {...pickNavbarProps(settings)} />
         <div className="h-[76px] max-[480px]:h-[56px]" aria-hidden />
         <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppFAB />
+        <Footer {...pickFooterProps(settings)} />
+        <WhatsAppFAB {...pickFabProps(settings)} />
       </body>
     </html>
   );
