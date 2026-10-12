@@ -3,11 +3,18 @@ import ContactHero from "@/components/contact/ContactHero";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactInfo from "@/components/contact/ContactInfo";
 
+/** +919841296576 → "+91 98412 96576" (10-digit split 5+5 after country code). */
+function formatIndianPhone(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length !== 12 || !digits.startsWith("91")) return raw;
+  return `+${digits.slice(0, 2)} ${digits.slice(2, 7)} ${digits.slice(7)}`;
+}
+
 export default async function ContactPage() {
   const settings = await getSiteSettings();
   const whatsappDigits = settings.whatsapp.replace(/\D/g, "");
   // Display the WhatsApp number with the Indian format "+91 98412 96576".
-  const whatsappDisplay = settings.whatsapp;
+  const whatsappDisplay = formatIndianPhone(settings.whatsapp);
 
   return (
     <>

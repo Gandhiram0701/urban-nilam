@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/types";
-import PillButton from "@/components/PillButton";
 import { urlFor } from "@/lib/content";
 
 interface Props {
@@ -90,9 +89,9 @@ export default function MobileTimeline({ projects }: Props) {
                 <p className="font-body opacity-75 mb-4" style={{ fontSize: "13px" }}>
                   {p.tagline || p.overview?.slice(0, 100)}
                 </p>
-                <PillButton href={`/projects/${p.slug}`} variant="brass" size="sm">
+                <span className="eyebrow inline-flex items-center gap-[10px] rounded-pill bg-brass text-ivory py-[10px] px-[22px]" style={{ fontSize: "12px" }}>
                   View project →
-                </PillButton>
+                </span>
               </Link>
             </div>
           );
