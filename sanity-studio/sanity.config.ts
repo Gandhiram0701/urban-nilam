@@ -12,8 +12,7 @@ import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemas";
 import { deskStructure } from "./structure";
 
-const projectId =
-  process.env.SANITY_STUDIO_PROJECT_ID ?? "replace-me-after-login";
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? "s9qzxi9w";
 const dataset = process.env.SANITY_STUDIO_DATASET ?? "production";
 
 export default defineConfig({

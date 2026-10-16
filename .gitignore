@@ -43,6 +43,13 @@ next-env.d.ts
 # claude session journals (per-session notes, local only)
 .claude/docs/
 
-# sanity studio build output (if colocated later)
+# sanity studio build output + local env
 /sanity-studio/.sanity/
 /sanity-studio/dist/
+/sanity-studio/.env*
+/sanity-studio/node_modules/
+
+# seeded NDJSON (regenerate via npx tsx scripts/export-seed-to-ndjson.ts)
+/scripts/seed.ndjson
+
+.vercel
