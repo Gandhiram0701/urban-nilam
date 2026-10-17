@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/types";
 import PillButton from "@/components/PillButton";
-import { urlFor } from "@/lib/content";
+import { urlFor } from "@/lib/url";
 
 interface Props {
   projects: Project[];

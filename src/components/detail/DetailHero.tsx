@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/types";
-import { urlFor } from "@/lib/content";
+import { urlFor } from "@/lib/url";
 import StatusBadge from "@/components/StatusBadge";
 import MaskReveal from "@/components/MaskReveal";
 

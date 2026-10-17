@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/types";
-import { urlFor } from "@/lib/content";
+import { urlFor } from "@/lib/url";
 
 interface Props {
   projects: Project[];

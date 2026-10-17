@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Project } from "@/types";
-import { urlFor } from "@/lib/content";
+import { urlFor } from "@/lib/url";
 
 interface Props {
   projects: Project[];

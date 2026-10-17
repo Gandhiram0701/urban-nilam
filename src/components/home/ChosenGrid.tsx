@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/types";
 import StatusBadge from "@/components/StatusBadge";
-import { urlFor } from "@/lib/content";
+import { urlFor } from "@/lib/url";
 
 interface Props {
   projects: Project[];
