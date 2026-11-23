@@ -1,8 +1,6 @@
-import type { Certification } from "@/types";
 import SectionHeader from "@/components/SectionHeader";
 
 interface Props {
-  certifications: Certification[];
   foundedYear: number;
 }
 
@@ -18,11 +16,7 @@ const PROOF_POINTS = [
   { value: "100%", label: "DTCP-approved, RERA-registered" },
 ];
 
-export default function ProofBand({ certifications }: Props) {
-  const confirmed = certifications.filter(
-    (c) => c.name && c.subtitle && !c.subtitle.includes("CONFIRM")
-  );
-
+export default function ProofBand(_: Props) {
   return (
     <section className="px-10 py-[120px] max-w-content-max mx-auto max-md:px-5 max-md:py-16">
       <SectionHeader
@@ -51,19 +45,6 @@ export default function ProofBand({ certifications }: Props) {
         ))}
       </div>
 
-      {confirmed.length > 0 ? (
-        <div className="flex items-center gap-x-10 gap-y-4 flex-wrap pt-7">
-          <span className="eyebrow opacity-50">Approved &amp; registered with</span>
-          {confirmed.map((c) => (
-            <span key={c.name} className="flex items-baseline gap-2">
-              <span className="serif text-[20px] leading-none">{c.name}</span>
-              <span className="data opacity-55" style={{ fontSize: "11px" }}>
-                {c.subtitle}
-              </span>
-            </span>
-          ))}
-        </div>
-      ) : null}
     </section>
   );
 }

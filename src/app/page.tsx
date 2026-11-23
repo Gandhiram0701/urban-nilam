@@ -5,7 +5,6 @@ import MarqueeBand from "@/components/home/MarqueeBand";
 import PhilosophyBlock from "@/components/home/PhilosophyBlock";
 import ProofBand from "@/components/home/ProofBand";
 import DepthCarousel from "@/components/home/DepthCarousel";
-import ChosenGrid from "@/components/home/ChosenGrid";
 import InvitationBand from "@/components/home/InvitationBand";
 import {
   getSiteSettings,
@@ -54,10 +53,9 @@ export default async function HomePage() {
       {/* 3 · Promise */}
       <PhilosophyBlock quote={PHILOSOPHY_QUOTE} />
       {/* 4 · Proof (approvals folded in) */}
-      <ProofBand certifications={settings.certifications} foundedYear={settings.foundedYear} />
+      <ProofBand foundedYear={settings.foundedYear} />
       {/* 5 · The places */}
       <DepthCarousel projects={featured} />
-      <ChosenGrid projects={featured} />
       {/* 6 · Invitation */}
       <InvitationBand whatsappDigits={settings.whatsapp.replace(/[^\d]/g, "")} />
     </>

@@ -67,11 +67,13 @@ export default function RoadMap({ projects }: Props) {
   const dashOffset = pathLen * (1 - carPct);
 
   return (
+    <>
+    <div aria-hidden className="max-md:hidden" style={{ height: "20vh" }} />
     <section
       ref={sectionRef}
       id="roadSection"
       className="relative max-md:hidden"
-      style={{ height: "3600px" }}
+      style={{ aspectRatio: "1360 / 3600" }}
     >
       <svg
         viewBox="0 0 1360 3600"
@@ -117,19 +119,22 @@ export default function RoadMap({ projects }: Props) {
         ) : null}
       </svg>
 
-      {/* Stop cards — absolute, alternating sides */}
+      {/* Stop cards — absolute, alternating sides, anchored to SVG pin coords */}
       {projects.slice(0, PINS.length).map((p, i) => {
         const pin = PINS[i];
-        const topPx = (pin.y / 3600) * 100;
-        const left = pin.side === "left";
+        const topPct = (pin.y / 3600) * 100;
+        const isLeft = pin.side === "left";
+        // Pin x in viewBox → % of section width; offset the card from the pin
+        const pinXPct = (pin.x / 1360) * 100;
         return (
           <div
             key={p.slug}
-            className="absolute w-[380px]"
+            className="absolute w-[32%] max-w-[420px] min-w-[320px]"
             style={{
-              top: `calc(${topPx}% - 100px)`,
-              left: left ? "60px" : "auto",
-              right: left ? "auto" : "60px",
+              top: `${topPct}%`,
+              left: isLeft ? `calc(${pinXPct}% + 40px)` : "auto",
+              right: isLeft ? "auto" : `calc(${100 - pinXPct}% + 40px)`,
+              transform: "translateY(-50%)",
               zIndex: 2,
             }}
           >
@@ -147,8 +152,16 @@ export default function RoadMap({ projects }: Props) {
                   <h3 className="serif text-[32px] leading-[0.95] tracking-[-0.03em] m-0 mb-3">
                     {p.name}
                   </h3>
-                  <div className="eyebrow opacity-55 mb-3" style={{ fontSize: "11px" }}>
-                    {p.type || "—"} · {p.status || "—"}
+                  <div className="flex flex-col gap-1 mb-3">
+                    <span className="eyebrow opacity-55" style={{ fontSize: "11px" }}>
+                      {p.type || "—"}
+                    </span>
+                    <span
+                      className="eyebrow inline-flex self-start rounded-pill px-2 py-[2px] bg-espresso/8 text-espresso/80"
+                      style={{ fontSize: "10px" }}
+                    >
+                      {p.status || "—"}
+                    </span>
                   </div>
                   <p className="font-body text-[13px] leading-[1.5] opacity-70 mb-5">
                     {p.tagline || p.overview?.slice(0, 100)}
@@ -172,5 +185,6 @@ export default function RoadMap({ projects }: Props) {
         );
       })}
     </section>
+    </>
   );
 }

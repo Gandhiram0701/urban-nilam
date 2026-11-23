@@ -69,38 +69,58 @@ export default function ProjectsClient({ initialProjects }: Props) {
         <p className="font-body text-[18px] leading-[1.65] opacity-78 max-w-[560px] mb-10">
           Scroll to travel the road — each stop opens into a full writeup.
         </p>
-        <div className="flex items-center gap-2 flex-wrap">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              className="eyebrow rounded-pill cursor-pointer transition-colors px-5 py-[10px]"
-              style={{
-                fontSize: "12px",
-                background: tab === t ? "#2A1F17" : "transparent",
-                color: tab === t ? "#F1EBDE" : "#2A1F17",
-                border: `1px solid ${tab === t ? "#9A7043" : "rgba(42,31,23,0.2)"}`,
-              }}
-            >
-              {t} · {counts[t]}
-            </button>
-          ))}
+        <div
+          className="flex items-center gap-2 max-md:flex-nowrap max-md:overflow-x-auto max-md:-mx-5 max-md:px-5 max-md:pb-2 flex-wrap"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {TABS.map((t) => {
+            const active = tab === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTab(t)}
+                aria-pressed={active}
+                className="eyebrow rounded-pill cursor-pointer transition-all px-5 min-h-[44px] inline-flex items-center gap-2 shrink-0"
+                style={{
+                  fontSize: "12px",
+                  background: active ? "#2A1F17" : "transparent",
+                  color: active ? "#F1EBDE" : "#2A1F17",
+                  border: `1px solid ${active ? "#9A7043" : "rgba(42,31,23,0.2)"}`,
+                  boxShadow: active ? "0 0 0 3px rgba(154,112,67,0.18)" : "none",
+                }}
+              >
+                <span>{t}</span>
+                <span
+                  className="tabular-nums rounded-pill px-2"
+                  style={{
+                    fontSize: "11px",
+                    background: active ? "#9A7043" : "rgba(42,31,23,0.08)",
+                    color: active ? "#F1EBDE" : "inherit",
+                  }}
+                >
+                  {counts[t]}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {tab === "All" ? (
-        <>
-          <RoadMap projects={initialProjects.slice(0, 6)} />
-          <MobileTimeline projects={initialProjects.slice(0, 6)} />
-        </>
-      ) : null}
+      <div key={tab} className="animate-[ptIn_0.35s_ease-out]">
+        {tab === "All" ? (
+          <>
+            <RoadMap projects={initialProjects.slice(0, 6)} />
+            <MobileTimeline projects={initialProjects.slice(0, 6)} />
+          </>
+        ) : null}
 
-      {tab === "Completed" ? <CompletedView projects={grouped.completed} /> : null}
-      {tab === "Ongoing" ? <OngoingView projects={grouped.ongoing} /> : null}
-      {tab === "Planned" ? <PlannedView projects={grouped.planned} /> : null}
+        {tab === "Completed" ? <CompletedView projects={grouped.completed} /> : null}
+        {tab === "Ongoing" ? <OngoingView projects={grouped.ongoing} /> : null}
+        {tab === "Planned" ? <PlannedView projects={grouped.planned} /> : null}
 
-      <FlatIndex projects={filtered} />
+        <FlatIndex projects={filtered} />
+      </div>
     </>
   );
 }
