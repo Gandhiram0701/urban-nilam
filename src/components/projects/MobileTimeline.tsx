@@ -35,17 +35,18 @@ export default function MobileTimeline({ projects }: Props) {
       ref={sectionRef}
       className="hidden max-md:block relative max-w-[600px] mx-auto px-5"
     >
-      {/* Vertical track */}
-      <div
-        className="absolute top-0 bottom-0 w-[2px] bg-espresso/15"
-        style={{ left: "24px" }}
-      />
-      {/* Brass fill */}
-      <div
-        className="absolute top-0 w-[2px] bg-brass"
-        style={{ left: "24px", height: `${(carPct * 100).toFixed(1)}%` }}
-      />
       <div className="relative flex flex-col gap-6 py-10 pl-10">
+        {/* Vertical track — scoped to the flex container so dots and track share one origin */}
+        <div
+          className="absolute top-0 bottom-0 w-[2px] bg-espresso/15"
+          style={{ left: "23px" }}
+          aria-hidden
+        />
+        <div
+          className="absolute top-0 w-[2px] bg-brass"
+          style={{ left: "23px", height: `${(carPct * 100).toFixed(1)}%` }}
+          aria-hidden
+        />
         {projects.slice(0, 6).map((p, i) => {
           const reached = carPct >= (i + 0.5) / n;
           return (
