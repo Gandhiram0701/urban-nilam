@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Lora, Mulish } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -12,17 +12,27 @@ import { getSiteSettings } from "@/lib/content";
 import { pickNavbarProps, pickFooterProps, pickFabProps } from "@/lib/layoutProps";
 import { organisationJsonLd, siteUrl } from "@/lib/seo";
 
-const spaceGrotesk = Space_Grotesk({
+/**
+ * Two-voice type system (audit §03):
+ *   Lora   — warm display serif, carries the feeling in headlines (.serif)
+ *   Mulish — humanist sans for body & UI (font-body / .eyebrow)
+ *   Spacilo Mono — reserved strictly for genuine data (plot dims, IDs, prices)
+ *
+ * Variable names below feed globals.css @theme. `--font-lora` replaces the old
+ * `--font-space-grotesk`; `--font-mulish` replaces `--font-dm-sans`.
+ */
+const lora = Lora({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["400", "500", "700"],
+  variable: "--font-lora",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const mulish = Mulish({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["400", "500", "600"],
+  variable: "--font-mulish",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -65,7 +75,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${dmSans.variable} ${spaciloMono.variable}`}
+      className={`${lora.variable} ${mulish.variable} ${spaciloMono.variable}`}
     >
       <body className="min-h-screen flex flex-col font-body bg-ivory text-espresso antialiased">
         <JsonLd data={organisationJsonLd(settings)} />

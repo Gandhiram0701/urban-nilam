@@ -19,13 +19,16 @@ const EXPLORE = [
 // Static year — avoids Next 16 Cache Components complaint about `new Date()`.
 const COPYRIGHT_YEAR = 2026;
 
+/**
+ * Footer. Audit cleanup: dropped the "MADE IN COIMBATORE · N 11.02° · E 76.96°"
+ * coordinate readout (GPS telemetry read like a drone, not a place) in favour
+ * of a plain place line.
+ */
 export default function Footer({ siteName, tagline, legalEntity, offices }: Props) {
-  const hq = offices.find((o) => o.isHQ);
-  const hqCoords = hq?.coordinates ?? "N 11.02° · E 76.96°";
-  const hqCity = hq?.city?.toUpperCase() ?? "COIMBATORE";
+  const hqCity = offices.find((o) => o.isHQ)?.city ?? "Coimbatore";
 
   return (
-    <footer className="border-t border-espresso/8 bg-ivory pt-20 pb-10 px-10 max-md:pt-14 max-md:px-5">
+    <footer className="border-t border-espresso/8 bg-ivory pt-20 pb-10 px-10 max-md:pt-14 max-md:px-5 max-md:pb-[80px]">
       <div className="max-w-content-max mx-auto">
         <div className="grid grid-cols-[2fr_1fr_1fr_1fr] gap-[60px] max-md:grid-cols-2 max-md:gap-10 max-[480px]:grid-cols-1 max-[480px]:gap-8">
           <div>
@@ -55,9 +58,7 @@ export default function Footer({ siteName, tagline, legalEntity, offices }: Prop
             <div className="eyebrow opacity-55 mb-5">Offices</div>
             <ul className="flex flex-col gap-3 font-body text-[15px]">
               {offices.map((o) => (
-                <li key={o.name} className="tabular-nums">
-                  {o.name}
-                </li>
+                <li key={o.name}>{o.name}</li>
               ))}
             </ul>
           </div>
@@ -75,15 +76,11 @@ export default function Footer({ siteName, tagline, legalEntity, offices }: Prop
         </div>
 
         <div className="flex items-center justify-between border-t border-espresso/8 mt-16 pt-7 max-md:flex-col max-md:items-start max-md:gap-3">
-          <div
-            className="eyebrow opacity-55"
-            style={{ fontSize: "12px" }}
-          >{`© ${COPYRIGHT_YEAR} ${legalEntity}`}</div>
-          <div
-            className="eyebrow opacity-55 tabular-nums"
-            style={{ fontSize: "12px" }}
-          >
-            {`MADE IN ${hqCity} · ${hqCoords}`}
+          <div className="eyebrow opacity-55" style={{ fontSize: "12px" }}>
+            {`© ${COPYRIGHT_YEAR} ${legalEntity}`}
+          </div>
+          <div className="eyebrow opacity-55" style={{ fontSize: "12px" }}>
+            {`Made in ${hqCity}, Tamil Nadu`}
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ interface Props {
 export default function MasterPlan({ project: p }: Props) {
   return (
     <div id="layout" className="py-24 border-b border-espresso/8 max-md:py-12">
-      <div className="eyebrow opacity-55 mb-7">[04 · LAYOUT · MASTER PLAN]</div>
+      <div className="eyebrow opacity-55 mb-7">Layout · master plan</div>
       <div className="grid grid-cols-[1.4fr_1fr] gap-[60px] items-start max-md:grid-cols-1 max-md:gap-6">
         <div
           className="relative aspect-[600/420] rounded-md overflow-hidden border border-espresso/8"
@@ -56,7 +56,7 @@ export default function MasterPlan({ project: p }: Props) {
             {/* Clubhouse */}
             <rect x="420" y="280" width="100" height="60" fill="none" stroke="#2A1F17" strokeWidth="1" strokeDasharray="4 4" />
             <text x="470" y="315" textAnchor="middle" fontFamily="DM Sans" fontSize="10" fill="#2A1F17" opacity="0.6">
-              CLUBHOUSE
+              Clubhouse
             </text>
             {/* Tree line */}
             <path
@@ -79,15 +79,15 @@ export default function MasterPlan({ project: p }: Props) {
             <div className="flex items-center gap-2">
               <span className="inline-block w-3 h-3 bg-brass rounded-xs" />
               <span className="eyebrow opacity-85" style={{ fontSize: "10px" }}>
-                AVAILABLE
+                Available
               </span>
               <span className="inline-block w-3 h-3 border border-espresso rounded-xs ml-4" />
               <span className="eyebrow opacity-55" style={{ fontSize: "10px" }}>
-                SOLD
+                Sold
               </span>
             </div>
-            <span className="eyebrow opacity-55 tabular-nums" style={{ fontSize: "10px" }}>
-              SCALE · 1 : 500
+            <span className="data opacity-55" style={{ fontSize: "10px" }}>
+              Scale 1:500
             </span>
           </div>
         </div>
@@ -101,20 +101,20 @@ export default function MasterPlan({ project: p }: Props) {
           </p>
           <div className="grid grid-cols-2 gap-5 border-t border-espresso/15 pt-6">
             <div>
-              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>TOTAL PLOTS</div>
-              <div className="font-body text-[20px] tabular-nums">{p.plotCount || "—"}</div>
+              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Total plots</div>
+              <div className="data text-[20px]">{p.plotCount || "—"}</div>
             </div>
             <div>
-              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>PLOT SIZES</div>
-              <div className="font-body text-[20px] tabular-nums">{p.plotSizes || "—"}</div>
+              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Plot sizes</div>
+              <div className="data text-[20px]">{p.plotSizes || "—"}</div>
             </div>
             <div>
-              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>ROAD WIDTH</div>
-              <div className="font-body text-[20px] tabular-nums">{p.roadWidth || "—"}</div>
+              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Road width</div>
+              <div className="data text-[20px]">{p.roadWidth || "—"}</div>
             </div>
             <div>
-              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>ORIENTATION</div>
-              <div className="font-body text-[20px] tabular-nums">{p.orientation || "—"}</div>
+              <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Orientation</div>
+              <div className="data text-[20px]">{p.orientation || "—"}</div>
             </div>
           </div>
           <div className="mt-7">

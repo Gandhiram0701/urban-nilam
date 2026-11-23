@@ -22,8 +22,8 @@ const NAV_LINKS = [
 
 /**
  * Settings arrive as props (not imported) so the Sanity swap flows top-down
- * from layout.tsx. Keeps this client component free of any content-source
- * imports — same pattern Footer + WhatsAppFAB follow.
+ * from layout.tsx. Audit cleanup: the "[EST · 2021]" bracket label is now a
+ * quiet "Est. 2021" (no code-style brackets).
  */
 export default function Navbar({ siteName, foundedYear, whatsappDigits }: Props) {
   const [open, setOpen] = useState(false);
@@ -42,7 +42,7 @@ export default function Navbar({ siteName, foundedYear, whatsappDigits }: Props)
     };
   }, [open]);
 
-  const foundedLabel = `[EST · ${foundedYear}]`;
+  const foundedLabel = `Est. ${foundedYear}`;
 
   return (
     <>
@@ -57,7 +57,7 @@ export default function Navbar({ siteName, foundedYear, whatsappDigits }: Props)
               {siteName}
             </span>
             <span
-              className="eyebrow opacity-40 ml-2 tabular-nums max-md:hidden"
+              className="eyebrow opacity-40 ml-2 max-md:hidden"
               style={{ fontSize: "12px" }}
             >
               {foundedLabel}
@@ -84,7 +84,7 @@ export default function Navbar({ siteName, foundedYear, whatsappDigits }: Props)
             type="button"
             aria-label="Open menu"
             onClick={() => setOpen(true)}
-            className="hidden max-md:flex items-center justify-center w-10 h-10 cursor-pointer"
+            className="hidden max-md:flex items-center justify-center w-11 h-11 cursor-pointer"
           >
             <HamburgerIcon />
           </button>
@@ -110,7 +110,7 @@ export default function Navbar({ siteName, foundedYear, whatsappDigits }: Props)
               type="button"
               aria-label="Close menu"
               onClick={() => setOpen(false)}
-              className="w-10 h-10 flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 flex items-center justify-center cursor-pointer"
             >
               <CloseIcon />
             </button>

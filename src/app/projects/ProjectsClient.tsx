@@ -61,7 +61,7 @@ export default function ProjectsClient({ initialProjects }: Props) {
     <>
       <section className="px-10 pt-20 pb-10 max-w-content-max mx-auto max-md:px-5 max-md:pt-14">
         <div className="eyebrow opacity-55 mb-6">
-          [ROADMAP · {String(counts.All).padStart(2, "0")} STOPS]
+          The road map · {counts.All} stops
         </div>
         <h1 className="serif text-[64px] leading-[0.9] tracking-[-0.035em] m-0 mb-6 max-md:text-[26px]">
           <MaskReveal>Drive the catalogue.</MaskReveal>
@@ -75,7 +75,7 @@ export default function ProjectsClient({ initialProjects }: Props) {
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className="eyebrow rounded-pill cursor-pointer transition-colors px-5 py-[10px] tabular-nums"
+              className="eyebrow rounded-pill cursor-pointer transition-colors px-5 py-[10px]"
               style={{
                 fontSize: "12px",
                 background: tab === t ? "#2A1F17" : "transparent",
@@ -83,7 +83,7 @@ export default function ProjectsClient({ initialProjects }: Props) {
                 border: `1px solid ${tab === t ? "#9A7043" : "rgba(42,31,23,0.2)"}`,
               }}
             >
-              {t} [{String(counts[t]).padStart(2, "0")}]
+              {t} · {counts[t]}
             </button>
           ))}
         </div>

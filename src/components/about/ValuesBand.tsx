@@ -6,6 +6,14 @@ interface Props {
   pillars: Pillar[];
 }
 
+/** Strip legacy bracket/number grammar from a pillar tag → sentence case. */
+function cleanTag(tag: string): string {
+  const inner = tag.replace(/[[\]]/g, "").trim();
+  const parts = inner.split("·").map((s) => s.trim());
+  const phrase = parts.length > 1 && /^\d+$/.test(parts[0]) ? parts.slice(1).join(" · ") : inner;
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1).toLowerCase();
+}
+
 /** Values band — design.md §4.4. Dark bg, reused pillars. */
 export default function ValuesBand({ pillars }: Props) {
   return (
@@ -13,7 +21,7 @@ export default function ValuesBand({ pillars }: Props) {
       <div className="max-w-content-max mx-auto">
         <div className="grid grid-cols-[1fr_1.2fr] gap-[100px] items-end mb-20 max-md:grid-cols-1 max-md:gap-6 max-md:mb-10">
           <div>
-            <div className="eyebrow opacity-55 mb-6">[VALUES · 03]</div>
+            <div className="eyebrow opacity-55 mb-6">Our values</div>
             <h2 className="serif text-[56px] leading-[0.95] tracking-[-0.03em] m-0 max-md:text-[26px]">
               Creating spaces that stand up on paper.
             </h2>
@@ -37,7 +45,7 @@ export default function ValuesBand({ pillars }: Props) {
                 className={`p-12 ${i < pillars.length - 1 ? "border-r border-ivory/15" : ""} max-md:border-r-0 max-md:border-b max-md:border-ivory/15 max-md:p-7`}
               >
                 <Icon className="mb-7" />
-                <div className="eyebrow opacity-55 mb-3">{p.tag}</div>
+                <div className="eyebrow opacity-55 mb-3">{cleanTag(p.tag)}</div>
                 <h3 className="serif text-[28px] leading-[1.05] tracking-[-0.02em] mb-5 max-md:text-[22px]">
                   {p.title}
                 </h3>

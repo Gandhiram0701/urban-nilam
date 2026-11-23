@@ -6,11 +6,11 @@ interface Props {
   connectivity: ConnectivityItem[];
 }
 
-/** Location + stylised SVG map — design.md §3.9. */
+/** Location + stylised SVG map — design.md §3.9. (Audit: GPS coord badge dropped.) */
 export default function LocationMap({ project: p, connectivity }: Props) {
   return (
     <div id="location" className="py-24 border-b border-espresso/8 max-md:py-12">
-      <div className="eyebrow opacity-55 mb-7">[06 · LOCATION]</div>
+      <div className="eyebrow opacity-55 mb-7">Location</div>
       <div className="grid grid-cols-[1.4fr_1fr] gap-[60px] items-start max-md:grid-cols-1 max-md:gap-6">
         <div
           className="relative h-[480px] rounded-md overflow-hidden border border-espresso/8 max-md:h-[240px]"
@@ -53,13 +53,8 @@ export default function LocationMap({ project: p, connectivity }: Props) {
           </svg>
           <div className="absolute top-5 left-5 flex gap-2">
             <span className="eyebrow bg-ivory/85 backdrop-blur-[6px] rounded-pill px-[14px] py-2" style={{ fontSize: "11px" }}>
-              [SITE · {p.name.toUpperCase()}]
+              {p.name}
             </span>
-            {p.coords ? (
-              <span className="eyebrow bg-ivory/85 backdrop-blur-[6px] rounded-pill px-[14px] py-2 tabular-nums" style={{ fontSize: "11px" }}>
-                {p.coords}
-              </span>
-            ) : null}
           </div>
           <div className="absolute bottom-5 right-5">
             {p.mapsLink ? (
@@ -70,12 +65,12 @@ export default function LocationMap({ project: p, connectivity }: Props) {
           </div>
         </div>
         <div className="pt-2">
-          <div className="eyebrow opacity-55 mb-3" style={{ fontSize: "11px" }}>[ADDRESS]</div>
+          <div className="eyebrow opacity-55 mb-3" style={{ fontSize: "11px" }}>Address</div>
           <p className="serif text-[22px] leading-[1.35] m-0 mb-10 max-md:text-[18px]">
-            {p.address || "«CONFIRM address»"}
+            {p.address || ""}
           </p>
           <div className="eyebrow opacity-55 mb-5" style={{ fontSize: "11px" }}>
-            [CONNECTIVITY · NEARBY]
+            Connectivity · nearby
           </div>
           <div className="flex flex-col border-t border-espresso/10">
             {connectivity.map((c, i) => (
@@ -84,7 +79,7 @@ export default function LocationMap({ project: p, connectivity }: Props) {
                 className="flex justify-between py-[14px] border-b border-espresso/8"
               >
                 <span className="font-body" style={{ fontSize: "14px" }}>{c.place}</span>
-                <span className="font-body opacity-60 tabular-nums" style={{ fontSize: "13px" }}>
+                <span className="data opacity-60" style={{ fontSize: "13px" }}>
                   {c.distance || "—"}
                 </span>
               </div>

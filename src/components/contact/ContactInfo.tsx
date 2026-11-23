@@ -9,7 +9,7 @@ interface Props {
   offices: Office[];
 }
 
-/** Contact info sidebar — design.md §5.2. */
+/** Contact info sidebar — design.md §5.2. (Audit: GPS coordinates dropped.) */
 export default function ContactInfo({
   address,
   phone,
@@ -17,14 +17,15 @@ export default function ContactInfo({
   email,
   offices,
 }: Props) {
+  const hqCity = offices.find((o) => o.isHQ)?.city ?? "Coimbatore";
   return (
     <div className="flex flex-col gap-14">
       <div>
-        <div className="eyebrow opacity-55 mb-4" style={{ fontSize: "11px" }}>[HEAD OFFICE]</div>
+        <div className="eyebrow opacity-55 mb-4" style={{ fontSize: "11px" }}>Head office</div>
         <p className="serif text-[26px] leading-[1.4] m-0 max-md:text-[22px]">{address}</p>
       </div>
       <div>
-        <div className="eyebrow opacity-55 mb-4" style={{ fontSize: "11px" }}>[DIRECT]</div>
+        <div className="eyebrow opacity-55 mb-4" style={{ fontSize: "11px" }}>Direct</div>
         <div className="flex flex-col gap-2">
           <a
             href={`https://wa.me/${whatsappDisplay.replace(/\D/g, "")}`}
@@ -47,18 +48,13 @@ export default function ContactInfo({
         </div>
       </div>
       <div>
-        <div className="eyebrow opacity-55 mb-4" style={{ fontSize: "11px" }}>[REGIONAL OFFICES]</div>
+        <div className="eyebrow opacity-55 mb-4" style={{ fontSize: "11px" }}>Regional offices</div>
         <ul className="flex flex-col gap-3">
           {offices.map((o) => (
             <li key={o.name} className="flex items-baseline justify-between gap-4">
               <span className="font-body" style={{ fontSize: "15px" }}>
                 {o.name}
               </span>
-              {o.coordinates ? (
-                <span className="font-body opacity-55 tabular-nums" style={{ fontSize: "12px" }}>
-                  {o.coordinates}
-                </span>
-              ) : null}
             </li>
           ))}
         </ul>
@@ -81,8 +77,8 @@ export default function ContactInfo({
         >
           <LiveIndicator size="lg" />
         </div>
-        <span className="absolute top-4 left-4 eyebrow bg-ivory/85 backdrop-blur-[6px] rounded-pill px-3 py-1 tabular-nums" style={{ fontSize: "11px" }}>
-          {offices.find((o) => o.isHQ)?.coordinates ?? "N 11.02° · E 76.96°"}
+        <span className="absolute top-4 left-4 eyebrow bg-ivory/85 backdrop-blur-[6px] rounded-pill px-3 py-1" style={{ fontSize: "11px" }}>
+          {hqCity}, Tamil Nadu
         </span>
       </div>
     </div>

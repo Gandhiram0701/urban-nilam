@@ -1,61 +1,69 @@
 import MaskReveal from "@/components/MaskReveal";
 import PillButton from "@/components/PillButton";
 
-const COORD_BAR = [
-  "[01] — Chennai",
-  "[02] — Coimbatore",
-  "[03] — Across TN",
-  "N 11.02° · E 76.96°",
-];
+/**
+ * Home hero — rebuilt per audit §05.
+ *  - Serif hook names the outcome a buyer wants (the "ache").
+ *  - Real land imagery does the emotional work; above the fold on mobile.
+ *  - ONE warm primary CTA ("Book a site visit"); "See our plots" demoted
+ *    to a quiet text link (audit §06 — one primary, not two equals).
+ *  - A confident proof line replaces the old coordinate bar + 0+ counters.
+ *
+ * Replace HERO_IMAGE with a real aerial / land photograph (the client asked
+ * for "a few hero images only" — restrained, editorial).
+ */
+const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80";
 
 interface Props {
   foundedYear: number;
 }
 
-/** Home hero — design.md §1.2. */
 export default function Hero({ foundedYear }: Props) {
   return (
-    <section className="pt-[100px] pb-5 px-10 max-md:px-5 max-md:pt-14">
+    <section className="pt-[72px] pb-5 px-10 max-md:px-5 max-md:pt-8">
       <div className="max-w-content-max mx-auto">
-        {/*
-         * Coordinate bar. Design.md says ≤480 hidden; in practice the 4-col
-         * grid also wraps badly between 481–768. Hide outright below 768 and
-         * keep the clean editorial look on tablet+desktop.
-         */}
-        <div className="grid grid-cols-4 gap-10 border-b border-espresso/15 pb-5 mb-14 max-md:hidden">
-          {COORD_BAR.map((label, i) => (
-            <div
-              key={label}
-              className={`eyebrow opacity-50 ${i === COORD_BAR.length - 1 ? "text-right tabular-nums" : ""}`}
-            >
-              {label}
+        <div className="grid grid-cols-[1.1fr_0.9fr] gap-[56px] items-center mb-16 max-md:grid-cols-1 max-md:gap-7 max-md:mb-10">
+          {/* Copy — order 2 on mobile so the image leads above the fold */}
+          <div className="max-md:order-2">
+            <div className="eyebrow text-brass mb-6 max-md:mb-4">
+              DTCP-approved · RERA-registered · clear title
             </div>
-          ))}
-        </div>
-
-        {/* Main grid */}
-        <div className="grid grid-cols-[1.4fr_1fr] gap-[60px] items-end mb-[100px] max-md:grid-cols-1 max-md:gap-6 max-md:mb-12">
-          <h1 className="serif text-[72px] leading-[0.9] tracking-[-0.035em] m-0 max-md:text-[28px]">
-            <MaskReveal>Land,</MaskReveal>
-            <br />
-            <MaskReveal delay={150}>
-              <span className="italic opacity-55">considered.</span>
-            </MaskReveal>
-          </h1>
-          <div className="pb-6">
-            <div className="eyebrow opacity-50 mb-5">— TAMIL NADU · SINCE {foundedYear}</div>
-            <p className="font-body text-[18px] leading-[1.65] opacity-78 max-w-[460px] m-0">
-              Plotted developments across Coimbatore and Chennai. Every title read, every line
-              drawn, before the first spade turns.
+            <h1 className="serif text-[72px] leading-[0.98] tracking-[-0.03em] m-0 max-md:text-[34px]">
+              <MaskReveal>Land your family</MaskReveal>
+              <br />
+              <MaskReveal delay={150}>
+                <span className="italic">won&rsquo;t have to question.</span>
+              </MaskReveal>
+            </h1>
+            <p className="font-body text-[18px] leading-[1.65] opacity-78 max-w-[460px] mt-6 mb-0 max-md:text-[16px]">
+              Plotted developments across Coimbatore &amp; Chennai — every title
+              read, every line drawn before the first spade turns.
             </p>
-            <div className="flex gap-[14px] mt-8 flex-wrap">
-              <PillButton href="/projects" variant="brass" size="md">
-                View Projects →
+            <div className="flex gap-[14px] items-center mt-8 flex-wrap max-md:mt-6">
+              <PillButton href="/contact" variant="brass" size="lg">
+                Book a site visit →
               </PillButton>
-              <PillButton href="/contact" variant="outlined" size="md">
-                Enquire on WhatsApp →
-              </PillButton>
+              <a
+                href="/projects"
+                className="eyebrow inline-flex items-center min-h-[44px] px-1 opacity-80 hover:opacity-100 transition-opacity"
+              >
+                See our plots →
+              </a>
             </div>
+            <div className="eyebrow opacity-55 mt-7 max-md:mt-6" style={{ fontSize: "12px" }}>
+              Since {foundedYear} · 6 projects · every title clean · families already moved in
+            </div>
+          </div>
+
+          {/* Hero image — leads on mobile (order 1), sits right on desktop */}
+          <div className="max-md:order-1">
+            <div
+              role="img"
+              aria-label="Aerial view of an Urban Nilam plotted development in Tamil Nadu"
+              className="w-full aspect-[4/5] rounded-lg bg-cover bg-center max-md:aspect-[4/3]"
+              style={{ backgroundImage: `url(${HERO_IMAGE})`, background: `#E9E1CE url(${HERO_IMAGE}) center/cover no-repeat` }}
+            />
           </div>
         </div>
       </div>

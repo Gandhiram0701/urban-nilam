@@ -11,7 +11,7 @@ export default function EnquireCTA({ project: p, whatsappDigits }: Props) {
   const waText = encodeURIComponent(`Hi, I'd like to enquire about ${p.name}.`);
   return (
     <div id="enquire" className="py-24 max-md:py-12">
-      <div className="eyebrow opacity-55 mb-7">[08 · ENQUIRE]</div>
+      <div className="eyebrow opacity-55 mb-7">Enquire</div>
       <div className="grid grid-cols-2 gap-10 items-center max-md:grid-cols-1 max-md:gap-5">
         <p className="serif text-[32px] leading-[1.1] tracking-[-0.02em] m-0 max-md:text-[22px]">
           Come see it in daylight.

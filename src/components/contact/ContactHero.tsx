@@ -12,7 +12,7 @@ interface Props {
 export default function ContactHero({ whatsappDigits, whatsappDisplay, phone }: Props) {
   return (
     <section className="px-10 pt-20 pb-14 max-w-content-max mx-auto max-md:px-5 max-md:pt-14">
-      <div className="eyebrow opacity-55 mb-10">[GET IN TOUCH]</div>
+      <div className="eyebrow opacity-55 mb-10">Get in touch</div>
       <h1 className="serif text-[72px] leading-[0.9] tracking-[-0.04em] m-0 mb-14 max-w-content-narrow max-md:text-[28px]">
         <MaskReveal>The quickest way</MaskReveal>
         <br />
