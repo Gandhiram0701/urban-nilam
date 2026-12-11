@@ -60,6 +60,12 @@ export const project = defineType({
     defineField({ name: "masterPlanImage", type: "image", options: { hotspot: true }, fields: [{ name: "alt", type: "string" }], fieldset: "layout" }),
     defineField({ name: "planDescription", type: "text", rows: 4, fieldset: "layout" }),
     defineField({ name: "brochurePdf", type: "file", fieldset: "layout" }),
+    defineField({
+      name: "plotLayout",
+      type: "plotLayout",
+      title: "Plot explorer (PDF-driven)",
+      fieldset: "layout",
+    }),
 
     // Legal
     defineField({ name: "rera", type: "string", title: "RERA registration number", fieldset: "legal" }),

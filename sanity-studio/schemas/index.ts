@@ -10,6 +10,12 @@ import { amenity } from "./objects/amenity";
 import { service } from "./objects/service";
 import { region } from "./objects/region";
 import { legalLink } from "./objects/legalLink";
+import { extractedPlot } from "./objects/extractedPlot";
+import { extractedBlock } from "./objects/extractedBlock";
+import { extractedPath } from "./objects/extractedPath";
+import { extractedPolygon } from "./objects/extractedPolygon";
+import { plotOverride } from "./objects/plotOverride";
+import { plotLayout } from "./objects/plotLayout";
 
 import { siteSettings } from "./documents/siteSettings";
 import { homePage } from "./documents/homePage";
@@ -36,6 +42,12 @@ export const schemaTypes = [
   service,
   region,
   legalLink,
+  extractedPlot,
+  extractedBlock,
+  extractedPath,
+  extractedPolygon,
+  plotOverride,
+  plotLayout,
   // documents
   siteSettings,
   homePage,
