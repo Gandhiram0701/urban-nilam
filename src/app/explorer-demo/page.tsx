@@ -3,6 +3,9 @@ import { CHOLA_FIXTURE } from "@/components/explorer/__fixtures__/chola";
 import { VEERAPANDI_FIXTURE } from "@/components/explorer/__fixtures__/veerapandi";
 import ClientExplorer from "@/components/explorer/ClientExplorer";
 
+// Reading ?fixture= makes this a per-request page under cacheComponents.
+export const instant = false;
+
 export const metadata = {
   title: "Plot explorer demo — Urban Nilam",
   description:
