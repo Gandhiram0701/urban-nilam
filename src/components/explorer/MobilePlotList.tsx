@@ -31,20 +31,20 @@ export function MobilePlotList({ layout, overrides, dispatch, selected }: Props)
     <div className="mt-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4 lg:hidden">
       <h3 className="text-sm font-semibold text-stone-800">All plots</h3>
       <p className="text-xs text-stone-500">Tap a plot to focus it on the map.</p>
-      {layout.blocks.map((b) => {
+      {layout.blocks.map((b, bi) => {
         const list = byBlock.get(b.id) ?? [];
         const open = list.filter((p) => (ov.get(p.no)?.status ?? p.status) === "av").length;
         return (
-          <section key={b.id} className="mt-3">
+          <section key={`${b.id}-${bi}`} className="mt-3">
             <header className="text-xs font-medium text-stone-600">
               Plots {b.plotRange[0]}–{b.plotRange[1]} · {open} open
             </header>
             <ul className="mt-2 grid grid-cols-3 gap-2">
-              {list.map((p) => {
+              {list.map((p, idx) => {
                 const st = (ov.get(p.no)?.status ?? p.status) as "av" | "res" | "sold";
                 const isSel = selected === p.no;
                 return (
-                  <li key={p.no}>
+                  <li key={`${b.id}-${p.no}-${idx}`}>
                     <button
                       type="button"
                       onClick={() => dispatch({ type: "PICK_PLOT", no: p.no })}

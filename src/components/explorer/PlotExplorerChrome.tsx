@@ -63,8 +63,8 @@ export function PlotExplorerChrome({ state, dispatch, engine, blocks }: Props) {
           className="pointer-events-auto rounded-full bg-white/90 px-3 py-1.5 text-xs text-stone-800 shadow-sm ring-1 ring-stone-200 backdrop-blur sm:hidden"
         >
           <option value="">Choose a block</option>
-          {blocks.map((b) => (
-            <option key={b.id} value={b.id}>
+          {blocks.map((b, idx) => (
+            <option key={`${b.id}-${idx}`} value={b.id}>
               Block {b.label} · {b.plotRange[0]}–{b.plotRange[1]}
             </option>
           ))}

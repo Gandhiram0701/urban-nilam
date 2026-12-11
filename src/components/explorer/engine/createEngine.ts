@@ -36,7 +36,17 @@ export function createEngine(
   // -------------------------------------------------- scene / renderer
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(THEME.fog);
-  scene.fog = new THREE.Fog(THEME.fog, FOG_NEAR, FOG_FAR);
+  // Fog range scales with scene size so the overview isn't entirely fogged
+  // out. The reference uses fixed (150, 420) because its layout is ~400 ft
+  // across; ours may be larger.
+  const dataSpan = Math.max(
+    data.bounds[1] - data.bounds[0],
+    data.bounds[3] - data.bounds[2],
+    200,
+  );
+  const fogNear = Math.max(FOG_NEAR, dataSpan * 0.6);
+  const fogFar = Math.max(FOG_FAR, dataSpan * 2.4);
+  scene.fog = new THREE.Fog(THEME.fog, fogNear, fogFar);
 
   const rect = container.getBoundingClientRect();
   const aspect = Math.max(0.5, (rect.width || 800) / (rect.height || 450));
@@ -191,13 +201,16 @@ export function createEngine(
   const aspectPad = () => padForAspect(renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight));
 
   function frameSite() {
+    const asp = renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight);
     const r = fitRadius(
       camera,
       [xmin, xmax, 0, PLOT_DEPTH + 10, ymin, ymax],
-      renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight),
+      asp,
       aspectPad(),
     );
-    return r * desired.zoom;
+    // Clamp between a reasonable minimum and the fog far distance so the
+    // overview stays visible.
+    return THREE.MathUtils.clamp(r, 60, fogFar * 0.85);
   }
 
   let radius = frameSite();

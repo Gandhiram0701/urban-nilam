@@ -1,5 +1,6 @@
 import { getFirstProjectWithLayout } from "@/lib/plotLayout";
 import { CHOLA_FIXTURE } from "@/components/explorer/__fixtures__/chola";
+import { VEERAPANDI_FIXTURE } from "@/components/explorer/__fixtures__/veerapandi";
 import ClientExplorer from "@/components/explorer/ClientExplorer";
 
 export const metadata = {
@@ -14,10 +15,15 @@ export const metadata = {
  * renders even when Sanity is unreachable or no project has been extracted
  * yet.
  */
-export default async function ExplorerDemoPage() {
-  const project = await getFirstProjectWithLayout().catch(() => null);
-  const usingFixture = !project?.plotLayout?.extracted?.plots?.length;
-  const layout = usingFixture ? CHOLA_FIXTURE : project!.plotLayout!.extracted!;
+type SearchParams = Promise<{ fixture?: string }>;
+
+export default async function ExplorerDemoPage(props: { searchParams?: SearchParams }) {
+  const params = (await props.searchParams) ?? {};
+  const forced = params.fixture;
+  const project = forced ? null : await getFirstProjectWithLayout().catch(() => null);
+  const usingFixture = forced != null || !project?.plotLayout?.extracted?.plots?.length;
+  const fixtureLayout = forced === "veerapandi" ? VEERAPANDI_FIXTURE : CHOLA_FIXTURE;
+  const layout = usingFixture ? fixtureLayout : project!.plotLayout!.extracted!;
   const overrides = usingFixture ? [] : project?.plotLayout?.overrides ?? [];
   const statusLabels = {
     available: project?.plotLayout?.statusKey?.available ?? "Available",

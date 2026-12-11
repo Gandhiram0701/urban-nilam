@@ -186,23 +186,32 @@ function walkOps(ops: { fnArray: number[]; argsArray: any[][] }, OPS: Record<str
 // ------------------------------------------------------------------ scale
 
 /**
- * Guess PDF user-space units per foot. CAD exports from DTCP layouts in
- * India are usually either (a) units-are-feet (unitsPerFoot ~= 1) or
- * (b) units-are-points with a known paper scale. Without a scale bar we
- * normalise so the median plot has area ~2,400 sq ft (typical DTCP plot).
+ * Guess PDF user-space units per foot by picking the modal plot size.
+ * CAD exports often use a non-identity CTM so page coords and drawing
+ * coords differ by orders of magnitude. We pass plot-shaped polygons
+ * (middling area, low aspect) to the median so the scale isn't skewed
+ * by stray glyph rects or layout-edge strips.
  *
- * This is a prototype heuristic — the real version should look for a
- * dimension label or a known road-width text run.
+ * This is a prototype heuristic — the real version should read a scale
+ * bar or a labelled road width.
  */
 function detectScale(polys: Poly[]): number {
   if (!polys.length) return 1;
-  const areas = polys.map((p) => p.areaSqft).sort((a, b) => a - b);
+  // Pre-classify by aspect only, then take the median raw area among the
+  // "plot-shaped" candidates.
+  const candidates = polys.filter((p) => {
+    const w = p.box[2] - p.box[0];
+    const h = p.box[3] - p.box[1];
+    if (w < 1 || h < 1) return false;
+    const aspect = Math.max(w, h) / Math.min(w, h);
+    return aspect < 4;
+  });
+  const pool = candidates.length > 10 ? candidates : polys;
+  const areas = pool.map((p) => p.areaSqft).sort((a, b) => a - b);
   const median = areas[Math.floor(areas.length / 2)];
   if (!median || median < 1) return 1;
-  // Assume median closed polygon is a plot of ~2,400 sq ft.
-  // (areaSqft was computed in raw PDF units^2; this divides to feet^2.)
-  const target = 2400;
-  return Math.sqrt(median / target);
+  // Target ~2,400 sq ft for a typical DTCP plot.
+  return Math.sqrt(median / 2400);
 }
 
 function scalePoly(p: Poly, u: number): Poly {
@@ -296,7 +305,10 @@ function groupBlocks(plots: Poly[], numbers: Map<Poly, number>): { blocks: Extra
     const ra = find(a), rb = find(b);
     if (ra !== rb) parent[ra] = rb;
   };
-  const tol = 50; // feet
+  // Tolerance = half a typical plot side, so plots touching across a road
+  // strip still group together. Median plot "side" ≈ sqrt(area).
+  const medArea = plots.length ? plots.map((p) => p.areaSqft).sort((a, b) => a - b)[Math.floor(plots.length / 2)] : 2400;
+  const tol = Math.max(30, Math.sqrt(medArea) * 1.5);
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
       const a = plots[i].box, b = plots[j].box;
@@ -386,7 +398,29 @@ export async function extractLayout(pdfBuffer: ArrayBuffer): Promise<ExtractRepo
     height: it.height / unitsPerFoot,
   }));
 
-  const { plots, roads, blocks: largeBlocks, buildings } = classify(polys);
+  let { plots, roads, blocks: largeBlocks, buildings } = classify(polys);
+
+  // CAD exports often embed sub-drawings at different CTMs, so plot
+  // polygons can land in multiple widely-separated spatial clusters.
+  // Without CTM tracking we'd render tiny dots scattered across a huge
+  // bounding box. Keep only the dominant cluster — plots within a window
+  // sized to the median plot's diameter × 60 of the cluster centroid.
+  if (plots.length > 10) {
+    const xs = plots.map((p) => p.cx).sort((a, b) => a - b);
+    const ys = plots.map((p) => p.cy).sort((a, b) => a - b);
+    const medX = xs[Math.floor(xs.length / 2)];
+    const medY = ys[Math.floor(ys.length / 2)];
+    const medArea = plots.map((p) => p.areaSqft).sort((a, b) => a - b)[Math.floor(plots.length / 2)];
+    const window = Math.max(500, Math.sqrt(medArea) * 60);
+    const kept = plots.filter((p) => Math.abs(p.cx - medX) < window && Math.abs(p.cy - medY) < window);
+    if (kept.length >= Math.max(10, plots.length * 0.3)) {
+      const dropped = plots.length - kept.length;
+      if (dropped) warnings.push(`Dropped ${dropped} plot polygons outside the dominant cluster (likely inset/legend at a different CTM).`);
+      plots = kept;
+    }
+    // Keep roads whose centroid falls in or adjacent to the kept window too.
+    roads = roads.filter((r) => Math.abs(r.cx - medX) < window * 1.2 && Math.abs(r.cy - medY) < window * 1.2);
+  }
 
   const numbers = attachPlotNumbers(plots, textItems);
   if (plots.length && numbers.size === 0) {
@@ -395,7 +429,9 @@ export async function extractLayout(pdfBuffer: ArrayBuffer): Promise<ExtractRepo
 
   const { blocks, blockOf } = groupBlocks(plots, numbers);
 
-  // bounds of everything we kept
+  // Bounds come from plots + roads only. CAD exports often contain stray
+  // glyph outlines or legend rectangles far outside the layout, so a bounds
+  // union of *every* polygon blows the scene up.
   let xmin = Infinity, ymin = Infinity, xmax = -Infinity, ymax = -Infinity;
   const consume = (p: Poly) => {
     if (p.box[0] < xmin) xmin = p.box[0];
@@ -403,7 +439,11 @@ export async function extractLayout(pdfBuffer: ArrayBuffer): Promise<ExtractRepo
     if (p.box[2] > xmax) xmax = p.box[2];
     if (p.box[3] > ymax) ymax = p.box[3];
   };
-  polys.forEach(consume);
+  plots.forEach(consume);
+  roads.forEach(consume);
+  if (!isFinite(xmin)) {
+    xmin = 0; ymin = 0; xmax = 100; ymax = 100;
+  }
 
   const extractedPlots: ExtractedPlot[] = plots.map((p) => {
     const flat: number[] = [];
