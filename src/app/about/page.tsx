@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Urban Nilam is a Tamil Nadu real estate studio. Plotted developments, villa communities and select commercial projects — built on the quiet discipline of doing the paperwork first.",
+    "Urban Nilam is a Tamil Nadu real estate studio. Plotted developments, villa communities and select commercial projects, built on the quiet discipline of doing the paperwork first.",
   path: "/about",
 });
 import AboutHero from "@/components/about/AboutHero";
@@ -37,7 +37,7 @@ export default async function AboutPage() {
 
   const storyBlocks = paragraphsToPortableText(STORY_BODY);
   const whatsappDigits = settings.whatsapp.replace(/\D/g, "");
-  const establishedLabel = `EST · ${settings.foundedYear} — TAMIL NADU`;
+  const establishedLabel = `EST · ${settings.foundedYear} · TAMIL NADU`;
 
   // Team — placeholder slots only; client fills in Sanity.
   const team: TeamMember[] = [];

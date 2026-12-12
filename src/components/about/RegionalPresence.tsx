@@ -38,7 +38,7 @@ export default function RegionalPresence({ offices }: Props) {
             </div>
             <p className="font-body text-[15px] leading-[1.7] opacity-78 m-0">
               {DESCRIPTIONS[r.city] ??
-                "Reach-out projects brewing — the next pins on the map."}
+                "Reach-out projects brewing. The next pins on the map."}
             </p>
           </div>
         ))}

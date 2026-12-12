@@ -43,7 +43,7 @@ async function resolveAssetUrl(sanity: ReturnType<typeof createClient>, project:
   const direct = project.plotLayout?.sourcePdf?.asset?.url;
   if (direct) return direct;
   const ref = project.plotLayout?.sourcePdf?.asset?._ref;
-  if (!ref) throw new Error("plotLayout.sourcePdf is empty — upload a PDF first");
+  if (!ref) throw new Error("plotLayout.sourcePdf is empty. Upload a PDF first.");
   // Resolve the file-asset by id to get its signed URL.
   const asset = await sanity.getDocument(ref);
   const url = (asset as { url?: string } | null)?.url;

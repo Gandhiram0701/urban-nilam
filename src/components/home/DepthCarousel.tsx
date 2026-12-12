@@ -105,7 +105,7 @@ export default function DepthCarousel({ projects }: Props) {
             <button
               key={p.slug}
               type="button"
-              aria-label={`${p.name} — view detail`}
+              aria-label={`${p.name}, view detail`}
               onClick={() => isActive && router.push(`/projects/${p.slug}`)}
               className="absolute left-1/2 top-1/2 w-[520px] h-[580px] -translate-x-1/2 -translate-y-1/2 rounded-xl overflow-hidden cursor-pointer max-md:w-[280px] max-md:h-[340px]"
               style={{

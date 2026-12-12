@@ -154,13 +154,13 @@ export default function RoadMap({ projects }: Props) {
                   </h3>
                   <div className="flex flex-col gap-1 mb-3">
                     <span className="eyebrow opacity-55" style={{ fontSize: "11px" }}>
-                      {p.type || "—"}
+                      {p.type || "-"}
                     </span>
                     <span
                       className="eyebrow inline-flex self-start rounded-pill px-2 py-[2px] bg-espresso/8 text-espresso/80"
                       style={{ fontSize: "10px" }}
                     >
-                      {p.status || "—"}
+                      {p.status || "-"}
                     </span>
                   </div>
                   <p className="font-body text-[13px] leading-[1.5] opacity-70 mb-5">

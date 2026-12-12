@@ -80,7 +80,7 @@ export default function LocationMap({ project: p, connectivity }: Props) {
               >
                 <span className="font-body" style={{ fontSize: "14px" }}>{c.place}</span>
                 <span className="data opacity-60" style={{ fontSize: "13px" }}>
-                  {c.distance || "—"}
+                  {c.distance || "-"}
                 </span>
               </div>
             ))}

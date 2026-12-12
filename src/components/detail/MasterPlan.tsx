@@ -102,19 +102,19 @@ export default function MasterPlan({ project: p }: Props) {
           <div className="grid grid-cols-2 gap-5 border-t border-espresso/15 pt-6">
             <div>
               <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Total plots</div>
-              <div className="data text-[20px]">{p.plotCount || "—"}</div>
+              <div className="data text-[20px]">{p.plotCount || "-"}</div>
             </div>
             <div>
               <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Plot sizes</div>
-              <div className="data text-[20px]">{p.plotSizes || "—"}</div>
+              <div className="data text-[20px]">{p.plotSizes || "-"}</div>
             </div>
             <div>
               <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Road width</div>
-              <div className="data text-[20px]">{p.roadWidth || "—"}</div>
+              <div className="data text-[20px]">{p.roadWidth || "-"}</div>
             </div>
             <div>
               <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Orientation</div>
-              <div className="data text-[20px]">{p.orientation || "—"}</div>
+              <div className="data text-[20px]">{p.orientation || "-"}</div>
             </div>
           </div>
           <div className="mt-7">

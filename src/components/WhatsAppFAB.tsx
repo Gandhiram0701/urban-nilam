@@ -26,7 +26,7 @@ export default function WhatsAppFAB({ whatsappDigits }: Props) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp Urban Nilam — same-day reply"
+        aria-label="WhatsApp Urban Nilam, same-day reply"
         onClick={onClick}
         className="fixed bottom-6 right-6 z-[60] inline-flex items-center gap-3 pl-5 pr-6 py-[14px] bg-brass text-ivory rounded-pill max-md:hidden"
         style={{ boxShadow: "0 10px 30px rgba(42,31,23,0.25)" }}
@@ -47,7 +47,7 @@ export default function WhatsAppFAB({ whatsappDigits }: Props) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp Urban Nilam — same-day reply"
+        aria-label="WhatsApp Urban Nilam, same-day reply"
         onClick={onClick}
         className="hidden max-md:flex fixed bottom-0 inset-x-0 z-[60] items-center justify-center gap-3 bg-brass text-ivory"
         style={{

@@ -42,7 +42,7 @@ export default function ChosenGrid({ projects }: Props) {
                 style={{ backgroundImage: `url(${urlFor(p.img)})` }}
               />
               <div className="absolute top-[18px] left-[18px]">
-                <StatusBadge label={p.status || "—"} />
+                <StatusBadge label={p.status || "-"} />
               </div>
             </div>
             <div className="pt-5">
@@ -51,9 +51,9 @@ export default function ChosenGrid({ projects }: Props) {
                 {p.name}
               </h3>
               <div className="flex justify-between pt-[14px] border-t border-espresso/12">
-                <span className="font-body text-[13px] opacity-65">{p.type || "—"}</span>
+                <span className="font-body text-[13px] opacity-65">{p.type || "-"}</span>
                 <span className="data text-[13px] opacity-85">
-                  {p.landArea || "—"}
+                  {p.landArea || "-"}
                 </span>
               </div>
             </div>

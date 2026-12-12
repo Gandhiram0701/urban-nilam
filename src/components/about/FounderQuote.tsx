@@ -16,7 +16,7 @@ export default function FounderQuote({ quote, attribution }: Props) {
           <MaskReveal>&ldquo;{quote}&rdquo;</MaskReveal>
         </p>
         {attribution ? (
-          <div className="eyebrow opacity-70">— {attribution}</div>
+          <div className="eyebrow opacity-70">{attribution}</div>
         ) : null}
       </div>
     </section>

@@ -29,12 +29,12 @@ export default function ContactHero({ whatsappDigits, whatsappDisplay, phone }: 
             icon={<WhatsAppIcon width={18} height={18} />}
             external
           >
-            WhatsApp — {whatsappDisplay}
+            WhatsApp · {whatsappDisplay}
           </PillButton>
         ) : null}
         {phone ? (
           <PillButton href={`tel:${phone}`} variant="outlined" size="xxl" external>
-            Call — {phone}
+            Call · {phone}
           </PillButton>
         ) : null}
       </div>

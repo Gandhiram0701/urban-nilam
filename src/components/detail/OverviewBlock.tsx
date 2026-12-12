@@ -17,7 +17,7 @@ export default function OverviewBlock({ project: p }: Props) {
         <div>
           <div className="eyebrow opacity-55 mb-3" style={{ fontSize: "11px" }}>Land area</div>
           <div className="serif text-[32px] leading-[0.95] tracking-[-0.02em] max-md:text-[22px]">
-            {p.landArea || "—"}
+            {p.landArea || "-"}
           </div>
         </div>
         <div>
@@ -25,7 +25,7 @@ export default function OverviewBlock({ project: p }: Props) {
             {p.config ? "Built-up · config" : "Type"}
           </div>
           <div className="serif text-[32px] leading-[0.95] tracking-[-0.02em] max-md:text-[22px]">
-            {p.config || p.type || "—"}
+            {p.config || p.type || "-"}
           </div>
         </div>
         <div>
@@ -33,7 +33,7 @@ export default function OverviewBlock({ project: p }: Props) {
             RERA / approval
           </div>
           <div className="data text-[15px] leading-[1.4] break-all">
-            {p.rera || "—"}
+            {p.rera || "-"}
           </div>
           <div className="font-body opacity-55 mt-2" style={{ fontSize: "13px" }}>
             {p.approval || "DTCP & RERA"}

@@ -65,7 +65,7 @@ export default function ProjectsClient({ initialProjects }: Props) {
           <MaskReveal>Drive the catalogue.</MaskReveal>
         </h1>
         <p className="font-body text-[18px] leading-[1.65] opacity-78 max-w-[560px] mb-10">
-          Scroll to travel the road — each stop opens into a full writeup.
+          Scroll to travel the road. Each stop opens into a full writeup.
         </p>
         <div
           className="flex items-center gap-2 max-md:flex-nowrap max-md:overflow-x-auto max-md:-mx-5 max-md:px-5 max-md:pb-2 flex-wrap"

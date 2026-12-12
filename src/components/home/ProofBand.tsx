@@ -24,7 +24,7 @@ export default function ProofBand(_: Props) {
         heading="Cleared on paper,"
         italicPhrase="before it's cleared for sale."
         headingSize={44}
-        body="The approvals aren't a sales pitch — they're the quiet reassurance that the ground is yours, cleanly, for good. Read every document yourself."
+        body="The approvals aren't a sales pitch. They're the quiet reassurance that the ground is yours, cleanly, for good. Read every document yourself."
       />
 
       <div className="grid grid-cols-3 gap-0 border-t border-b border-espresso/15 max-md:grid-cols-1">

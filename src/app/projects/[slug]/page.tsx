@@ -38,7 +38,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: project.name,
     description:
-      project.tagline || project.overview?.slice(0, 160) || `${project.name} — ${project.location}.`,
+      project.tagline || project.overview?.slice(0, 160) || `${project.name}, ${project.location}.`,
     path: `/projects/${project.slug}`,
     ogImage: project.img,
   });

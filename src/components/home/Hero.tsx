@@ -37,7 +37,7 @@ export default function Hero({ foundedYear }: Props) {
               </MaskReveal>
             </h1>
             <p className="font-body text-[18px] leading-[1.65] opacity-78 max-w-[460px] mt-6 mb-0 max-md:text-[16px]">
-              Plotted developments across Coimbatore &amp; Chennai — every title
+              Plotted developments across Coimbatore &amp; Chennai. Every title
               read, every line drawn before the first spade turns.
             </p>
             <div className="flex gap-[14px] items-center mt-8 flex-wrap max-md:mt-6">

@@ -424,7 +424,7 @@ export async function extractLayout(pdfBuffer: ArrayBuffer): Promise<ExtractRepo
 
   const numbers = attachPlotNumbers(plots, textItems);
   if (plots.length && numbers.size === 0) {
-    warnings.push("Plot polygons found but no integer labels landed inside them — numbers may be mislocated.");
+    warnings.push("Plot polygons found but no integer labels landed inside them; numbers may be mislocated.");
   }
 
   const { blocks, blockOf } = groupBlocks(plots, numbers);

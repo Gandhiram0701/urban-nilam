@@ -37,7 +37,7 @@ export default function LiveInventory({ project: p }: Props) {
         <div className="eyebrow opacity-55 mb-7">Inventory</div>
         <p className="serif text-[28px] leading-[1.3] opacity-70 max-w-[760px]">
           {p.status === "Delivered" || p.status === "Sold out"
-            ? "Fully handed over — no live inventory to track."
+            ? "Fully handed over. No live inventory to track."
             : "Inventory will go live when the project opens for sale."}
         </p>
       </div>
@@ -79,7 +79,7 @@ export default function LiveInventory({ project: p }: Props) {
           </div>
           <ProgressBar percentage={percent} transitionDuration="0.6s" />
           <p className="font-body text-[14px] leading-[1.5] opacity-78 mt-7">
-            Reserve a plot in the current release — we hold selections for 72 hours while
+            Reserve a plot in the current release. We hold selections for 72 hours while
             diligence runs on your side.
           </p>
           <div className="mt-5">

@@ -18,7 +18,7 @@ export default function DetailHero({ project: p }: Props) {
       <div className="grid grid-cols-[1.4fr_1fr] gap-[60px] items-end mb-10 max-md:grid-cols-1 max-md:gap-5">
         <div>
           <div className="eyebrow opacity-55 mb-6">
-            {p.location} · {p.type || "—"}
+            {p.location} · {p.type || "-"}
           </div>
           <h1 className="serif text-[64px] leading-[0.9] tracking-[-0.035em] m-0 max-md:text-[26px]">
             <MaskReveal>{p.name}</MaskReveal>
@@ -31,7 +31,7 @@ export default function DetailHero({ project: p }: Props) {
             </p>
           ) : null}
           <div>
-            <StatusBadge label={p.status || "—"} />
+            <StatusBadge label={p.status || "-"} />
           </div>
         </div>
       </div>

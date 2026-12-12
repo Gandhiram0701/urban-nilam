@@ -45,11 +45,11 @@ const spaciloMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Urban Nilam — Foundation for generations.",
+    default: "Urban Nilam · Foundation for generations.",
     template: "%s · Urban Nilam",
   },
   description:
-    "Urban Nilam — plotted developments across Coimbatore and Chennai. Every plot cleared on paper before it's cleared for sale.",
+    "Urban Nilam. Plotted developments across Coimbatore and Chennai. Every plot cleared on paper before it's cleared for sale.",
   applicationName: "Urban Nilam",
   authors: [{ name: "Urban Nilam" }],
   keywords: [

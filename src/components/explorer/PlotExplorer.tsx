@@ -152,7 +152,7 @@ export default function PlotExplorer({
       <div
         ref={ref}
         className="relative h-[70vh] min-h-[480px] w-full overflow-hidden rounded-2xl bg-stone-100"
-        aria-label={`Interactive 3D layout — ${layout.plots.length} plots. Drag to turn, hold Ctrl and scroll to zoom, select a plot to see its details.`}
+        aria-label={`Interactive 3D layout, ${layout.plots.length} plots. Drag to turn, hold Ctrl and scroll to zoom, select a plot to see its details.`}
       />
       <PlotExplorerChrome state={state} dispatch={dispatch} engine={engine} blocks={layout.blocks} />
       <PlotPanel

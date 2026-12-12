@@ -18,7 +18,7 @@ export default function InvitationBand({ whatsappDigits }: Props) {
         </h2>
         <p className="font-body text-[18px] leading-[1.6] opacity-78 mt-6 mx-auto max-w-[520px] max-md:text-[16px]">
           Walk a plot, read the papers, ask the hard questions in person. No
-          pressure, no hidden costs — just the ground and the facts.
+          pressure, no hidden costs. Just the ground and the facts.
         </p>
         <div className="flex items-center justify-center gap-5 mt-9 flex-wrap max-md:flex-col max-md:gap-4">
           <PillButton href="/contact" variant="brass" size="lg">
@@ -31,7 +31,7 @@ export default function InvitationBand({ whatsappDigits }: Props) {
               rel="noopener noreferrer"
               className="font-body text-[15px] opacity-80 hover:opacity-100 transition-opacity inline-flex items-center min-h-[44px]"
             >
-              or message us on WhatsApp — same-day reply, in Tamil or English →
+              or message us on WhatsApp, same-day reply in Tamil or English →
             </a>
           ) : null}
         </div>

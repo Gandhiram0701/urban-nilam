@@ -42,7 +42,7 @@ export function PlotPanel({ layout, overrides, selected, statusLabels }: Props) 
         <dd className="font-medium">{sizeToCents(plot.areaSqft)}</dd>
         <dt>Block</dt>
         <dd className="font-medium">
-          {layout.blocks.find((b) => b.id === plot.blockId)?.label ?? "—"}
+          {layout.blocks.find((b) => b.id === plot.blockId)?.label ?? "-"}
         </dd>
       </dl>
       <div className="mt-3 flex gap-2">

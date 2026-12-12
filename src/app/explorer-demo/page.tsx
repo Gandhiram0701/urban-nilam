@@ -7,7 +7,7 @@ import ClientExplorer from "@/components/explorer/ClientExplorer";
 export const instant = false;
 
 export const metadata = {
-  title: "Plot explorer demo — Urban Nilam",
+  title: "Plot explorer demo · Urban Nilam",
   description:
     "Interactive prototype of the PDF-driven plot explorer. Pick a project with an uploaded layout or use the built-in fixture.",
 };
@@ -44,12 +44,12 @@ export default async function ExplorerDemoPage(props: { searchParams?: SearchPar
           Interactive 3D / 2D layout driven by the PDF uploaded to the project in Studio.
           Drag to orbit, hold <kbd className="rounded bg-stone-200 px-1">Ctrl</kbd> and scroll to zoom,
           and tap a plot to open its details. If no Sanity layout is available this demo
-          falls back to a built-in fixture — the real content comes from the project doc{" "}
+          falls back to a built-in fixture. The real content comes from the project doc{" "}
           {project ? <strong>{project.name}</strong> : "(none extracted yet)"}.
         </p>
         {usingFixture ? (
           <p className="mt-2 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
-            Using built-in fixture — upload a layout PDF to a project and run “Extract plots from PDF” in Studio.
+            Using built-in fixture. Upload a layout PDF to a project and run “Extract plots from PDF” in Studio.
           </p>
         ) : null}
       </header>
