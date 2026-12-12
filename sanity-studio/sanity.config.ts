@@ -11,6 +11,7 @@ import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemas";
 import { deskStructure } from "./structure";
+import { extractPlotsAction } from "./actions/extractPlots";
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID ?? "s9qzxi9w";
 const dataset = process.env.SANITY_STUDIO_DATASET ?? "production";
@@ -25,4 +26,8 @@ export default defineConfig({
     visionTool({ defaultApiVersion: "2024-10-01" }),
   ],
   schema: { types: schemaTypes },
+  document: {
+    actions: (prev, ctx) =>
+      ctx.schemaType === "project" ? [...prev, extractPlotsAction] : prev,
+  },
 });
