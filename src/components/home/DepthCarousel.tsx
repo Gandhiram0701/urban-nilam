@@ -48,8 +48,8 @@ export default function DepthCarousel({ projects }: Props) {
   };
 
   return (
-    <section className="px-10 py-20 max-w-content-max mx-auto max-md:px-5 max-md:py-10">
-      <div className="flex items-baseline justify-between mb-10">
+    <section className="px-10 py-24 max-w-content-max mx-auto max-md:px-5 max-md:py-12">
+      <div className="flex items-baseline justify-between mb-12 max-md:mb-8">
         <div className="eyebrow opacity-55">Featured projects</div>
         <div className="flex items-center gap-2">
           <button
@@ -72,7 +72,7 @@ export default function DepthCarousel({ projects }: Props) {
       </div>
 
       <div
-        className="relative h-[640px] overflow-hidden max-md:h-[360px] max-[480px]:h-[300px]"
+        className="relative h-[560px] overflow-hidden max-md:h-[360px] max-[480px]:h-[300px]"
         style={{ perspective: "1600px", touchAction: "pan-y" }}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
@@ -107,7 +107,7 @@ export default function DepthCarousel({ projects }: Props) {
               type="button"
               aria-label={`${p.name}, view detail`}
               onClick={() => isActive && router.push(`/projects/${p.slug}`)}
-              className="absolute left-1/2 top-1/2 w-[520px] h-[580px] -translate-x-1/2 -translate-y-1/2 rounded-xl overflow-hidden cursor-pointer max-md:w-[280px] max-md:h-[340px]"
+              className="absolute left-1/2 top-1/2 w-[440px] h-[520px] -translate-x-1/2 -translate-y-1/2 rounded-xl overflow-hidden cursor-pointer max-md:w-[280px] max-md:h-[340px]"
               style={{
                 background: p.color,
                 transform: `translate(-50%, -50%) ${transform}`,
