@@ -38,12 +38,14 @@ export default function WhySection({ pillars }: Props) {
               }`}
               style={{ animationDelay: `${i * 0.12}s` }}
             >
-              <Icon className="mb-8" />
-              <div className="eyebrow opacity-55 mb-[14px]">{cleanTag(p.tag)}</div>
-              <h3 className="serif text-[28px] leading-[1.05] tracking-[-0.02em] mb-5 max-md:text-[22px]">
+              <Icon className="mb-6" />
+              <div className="eyebrow opacity-65 mb-3" style={{ fontSize: "12px" }}>
+                {cleanTag(p.tag)}
+              </div>
+              <h3 className="serif text-[26px] leading-[1.1] tracking-[-0.02em] mb-4 max-md:text-[22px]">
                 {p.title}
               </h3>
-              <p className="font-body text-[15px] leading-[1.7] opacity-78 m-0">
+              <p className="font-body text-[15px] leading-[1.65] opacity-78 m-0">
                 {p.body}
               </p>
             </div>
