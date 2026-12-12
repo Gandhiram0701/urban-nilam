@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 import PageTransition from "@/components/PageTransition";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
 import { getSiteSettings } from "@/lib/content";
@@ -79,6 +80,7 @@ export default async function RootLayout({
     >
       <body className="min-h-screen flex flex-col font-body bg-ivory text-espresso antialiased">
         <JsonLd data={organisationJsonLd(settings)} />
+        <SmoothScrollProvider />
         <PageTransition />
         <Navbar {...pickNavbarProps(settings)} />
         <div className="h-[76px] max-[480px]:h-[56px]" aria-hidden />
