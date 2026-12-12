@@ -32,13 +32,8 @@ export default function WhatsAppFAB({ whatsappDigits }: Props) {
         style={{ boxShadow: "0 10px 30px rgba(42,31,23,0.25)" }}
       >
         <WhatsAppIcon width={22} height={22} />
-        <span className="flex flex-col leading-tight">
-          <span className="eyebrow" style={{ fontSize: "13px" }}>
-            Message us on WhatsApp
-          </span>
-          <span className="font-body opacity-80" style={{ fontSize: "11px" }}>
-            Same-day reply · Tamil or English
-          </span>
+        <span className="eyebrow" style={{ fontSize: "13px" }}>
+          Message us on WhatsApp
         </span>
       </a>
 
@@ -57,13 +52,8 @@ export default function WhatsAppFAB({ whatsappDigits }: Props) {
         }}
       >
         <WhatsAppIcon width={22} height={22} />
-        <span className="flex flex-col leading-tight py-2">
-          <span className="eyebrow" style={{ fontSize: "14px" }}>
-            Message us on WhatsApp
-          </span>
-          <span className="font-body opacity-85" style={{ fontSize: "11px" }}>
-            We reply the same day · Tamil or English
-          </span>
+        <span className="eyebrow py-2" style={{ fontSize: "14px" }}>
+          Message us on WhatsApp
         </span>
       </a>
     </>

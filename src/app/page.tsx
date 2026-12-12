@@ -57,7 +57,7 @@ export default async function HomePage() {
       {/* 5 · The places */}
       <DepthCarousel projects={featured} />
       {/* 6 · Invitation */}
-      <InvitationBand whatsappDigits={settings.whatsapp.replace(/[^\d]/g, "")} />
+      <InvitationBand />
     </>
   );
 }

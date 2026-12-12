@@ -26,9 +26,6 @@ export default function Hero({ foundedYear }: Props) {
         <div className="grid grid-cols-[1.1fr_0.9fr] gap-[56px] items-center mb-16 max-md:grid-cols-1 max-md:gap-7 max-md:mb-10">
           {/* Copy — order 2 on mobile so the image leads above the fold */}
           <div className="max-md:order-2">
-            <div className="eyebrow text-brass mb-6 max-md:mb-4">
-              DTCP-approved · RERA-registered · clear title
-            </div>
             <h1 className="serif text-[72px] leading-[0.98] tracking-[-0.03em] m-0 max-md:text-[34px]">
               <MaskReveal>Land your family</MaskReveal>
               <br />
@@ -41,8 +38,8 @@ export default function Hero({ foundedYear }: Props) {
               read, every line drawn before the first spade turns.
             </p>
             <div className="flex gap-[14px] items-center mt-8 flex-wrap max-md:mt-6">
-              <PillButton href="/contact" variant="brass" size="lg">
-                Book a site visit →
+              <PillButton href="/contact" variant="brass" size="lg" className="font-bold">
+                Book a site visit
               </PillButton>
               <a
                 href="/projects"
@@ -52,7 +49,7 @@ export default function Hero({ foundedYear }: Props) {
               </a>
             </div>
             <div className="eyebrow opacity-55 mt-7 max-md:mt-6" style={{ fontSize: "12px" }}>
-              Since {foundedYear} · 6 projects · every title clean · families already moved in
+              Since {foundedYear} · 6 projects · families already moved in
             </div>
           </div>
 

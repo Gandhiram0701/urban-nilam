@@ -1,15 +1,10 @@
 import PillButton from "@/components/PillButton";
 
-interface Props {
-  whatsappDigits: string;
-}
-
 /**
  * Invitation band (audit §04 step 6 — "one easy next step"). Closes the arc
- * with a single warm action and a low-pressure WhatsApp alternative carrying
- * the same-day human promise (audit §06).
+ * with a single warm action; WhatsApp alternative lives in the persistent FAB.
  */
-export default function InvitationBand({ whatsappDigits }: Props) {
+export default function InvitationBand() {
   return (
     <section className="px-10 pt-10 pb-[140px] max-md:px-5 max-md:pb-20">
       <div className="max-w-content-narrow mx-auto border-t border-espresso/15 pt-20 max-md:pt-12 text-center">
@@ -21,19 +16,9 @@ export default function InvitationBand({ whatsappDigits }: Props) {
           pressure, no hidden costs. Just the ground and the facts.
         </p>
         <div className="flex items-center justify-center gap-5 mt-9 flex-wrap max-md:flex-col max-md:gap-4">
-          <PillButton href="/contact" variant="brass" size="lg">
-            Book a site visit →
+          <PillButton href="/contact" variant="brass" size="lg" className="font-bold">
+            Book a site visit
           </PillButton>
-          {whatsappDigits ? (
-            <a
-              href={`https://wa.me/${whatsappDigits}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-body text-[15px] opacity-80 hover:opacity-100 transition-opacity inline-flex items-center min-h-[44px]"
-            >
-              or message us on WhatsApp, same-day reply in Tamil or English →
-            </a>
-          ) : null}
         </div>
       </div>
     </section>

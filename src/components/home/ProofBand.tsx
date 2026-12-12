@@ -11,7 +11,7 @@ interface Props {
  * approvals that are actually confirmed (drops any «CONFIRM» placeholder).
  */
 const PROOF_POINTS = [
-  { value: "6", label: "projects, every title clean" },
+  { value: "6", label: "projects across Tamil Nadu" },
   { value: "2021", label: "building across Tamil Nadu since" },
   { value: "100%", label: "DTCP-approved, RERA-registered" },
 ];
