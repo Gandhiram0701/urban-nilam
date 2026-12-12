@@ -21,8 +21,7 @@ export default function ProofBand(_: Props) {
     <section className="px-10 py-[120px] max-w-content-max mx-auto max-md:px-5 max-md:py-16">
       <SectionHeader
         eyebrow="The proof"
-        heading="Cleared on paper,"
-        italicPhrase="before it's cleared for sale."
+        heading="Cleared on paper, before it's cleared for sale."
         headingSize={44}
         body="The approvals aren't a sales pitch. They're the quiet reassurance that the ground is yours, cleanly, for good. Read every document yourself."
       />

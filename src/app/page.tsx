@@ -21,7 +21,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const PHILOSOPHY_QUOTE =
-  "We treat every plot as a decision: what to clear on paper, what to keep on the land, what a family will build here in twenty years. The right ground is the shortest part of a good home.";
+  "We treat every plot as a decision: what to clear on paper, what to keep on the land, what a family will build here in twenty years.";
+const PHILOSOPHY_BODY =
+  "The right ground is the shortest part of a good home.";
 
 /**
  * Home page re-sequenced into the audit arc (§04):
@@ -51,7 +53,7 @@ export default async function HomePage() {
       <WhySection pillars={pillars} />
       <MarqueeBand text={settings.marqueeText} />
       {/* 3 · Promise */}
-      <PhilosophyBlock quote={PHILOSOPHY_QUOTE} />
+      <PhilosophyBlock quote={PHILOSOPHY_QUOTE} body={PHILOSOPHY_BODY} />
       {/* 4 · Proof (approvals folded in) */}
       <ProofBand foundedYear={settings.foundedYear} />
       {/* 5 · The places */}
