@@ -128,6 +128,10 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   display: inline-block;
   overflow: hidden;
+  /* Keep descenders of italic glyphs (g, p, y, j, q) from being clipped by
+     overflow:hidden. Pad bottom + inner margin so the baseline stays put. */
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 .mask-reveal .mask-inner {
   display: inline-block;
