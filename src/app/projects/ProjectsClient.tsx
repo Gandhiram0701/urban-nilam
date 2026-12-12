@@ -2,8 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getStatusGroup, type Project, type StatusGroup } from "@/types";
-import RoadMap from "@/components/projects/RoadMap";
-import MobileTimeline from "@/components/projects/MobileTimeline";
 import CompletedView from "@/components/projects/CompletedView";
 import OngoingView from "@/components/projects/OngoingView";
 import PlannedView from "@/components/projects/PlannedView";
@@ -108,13 +106,6 @@ export default function ProjectsClient({ initialProjects }: Props) {
       </section>
 
       <div key={tab} className="animate-[ptIn_0.35s_ease-out]">
-        {tab === "All" ? (
-          <>
-            <RoadMap projects={initialProjects.slice(0, 6)} />
-            <MobileTimeline projects={initialProjects.slice(0, 6)} />
-          </>
-        ) : null}
-
         {tab === "Completed" ? <CompletedView projects={grouped.completed} /> : null}
         {tab === "Ongoing" ? <OngoingView projects={grouped.ongoing} /> : null}
         {tab === "Planned" ? <PlannedView projects={grouped.planned} /> : null}
