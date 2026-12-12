@@ -4,6 +4,8 @@ import Eyebrow from "./Eyebrow";
 
 interface Props {
   eyebrow?: string;
+  /** "default" = muted small caps; "title" = bold, full-opacity, 16px. */
+  eyebrowVariant?: "default" | "title";
   heading: string;
   italicPhrase?: string;
   body?: ReactNode;
@@ -26,6 +28,7 @@ const HEADING_PX: Record<number, string> = {
  */
 export default function SectionHeader({
   eyebrow,
+  eyebrowVariant = "default",
   heading,
   italicPhrase,
   body,
@@ -33,6 +36,17 @@ export default function SectionHeader({
   headingSize = 44,
   className,
 }: Props) {
+  const eyebrowEl = eyebrow ? (
+    eyebrowVariant === "title" ? (
+      <Eyebrow className="mb-6 font-bold" size={14}>
+        {eyebrow}
+      </Eyebrow>
+    ) : (
+      <Eyebrow muted className="mb-6">
+        {eyebrow}
+      </Eyebrow>
+    )
+  ) : null;
   const headingEl = (
     <h2 className={`serif ${HEADING_PX[headingSize]} m-0`}>
       <MaskReveal>{heading}</MaskReveal>
@@ -50,11 +64,7 @@ export default function SectionHeader({
   if (layout === "centered") {
     return (
       <div className={`text-center max-w-[1200px] mx-auto ${className ?? ""}`}>
-        {eyebrow ? (
-          <Eyebrow muted className="mb-6">
-            {eyebrow}
-          </Eyebrow>
-        ) : null}
+        {eyebrowEl}
         {headingEl}
         {body ? (
           <p className="font-body text-[18px] leading-[1.65] opacity-78 mt-6 mx-auto max-w-[560px]">
@@ -70,11 +80,7 @@ export default function SectionHeader({
       className={`grid grid-cols-[1fr_2fr] gap-[100px] items-end mb-20 max-md:grid-cols-1 max-md:gap-9 max-md:mb-9 ${className ?? ""}`}
     >
       <div>
-        {eyebrow ? (
-          <Eyebrow muted className="mb-6">
-            {eyebrow}
-          </Eyebrow>
-        ) : null}
+        {eyebrowEl}
         {headingEl}
       </div>
       {body ? (

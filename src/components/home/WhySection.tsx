@@ -21,6 +21,7 @@ export default function WhySection({ pillars }: Props) {
     <section className="px-10 py-[120px] max-w-content-max mx-auto max-md:px-5 max-md:py-16">
       <SectionHeader
         eyebrow="Why Urban Nilam"
+        eyebrowVariant="title"
         heading="Three worries,"
         italicPhrase="answered up front."
         headingSize={44}
