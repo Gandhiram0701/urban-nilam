@@ -52,7 +52,7 @@ export default function Navbar({ siteName, foundedYear, whatsappDigits }: Props)
       >
         <div className="max-w-content-max mx-auto flex items-center justify-between py-5 px-10 max-md:py-3 max-md:px-5">
           <Link href="/" className="flex items-center gap-3 text-espresso">
-            <LogoMark width={28} height={24} />
+            <LogoMark width={28} height={27} />
             <span className="serif text-[28px] font-bold tracking-[-0.02em] leading-none">
               {siteName}
             </span>
@@ -104,7 +104,7 @@ export default function Navbar({ siteName, foundedYear, whatsappDigits }: Props)
         >
           <div className="flex items-center justify-between px-5 py-3">
             <Link href="/" className="flex items-center gap-3 text-espresso">
-              <LogoMark width={40} height={35} />
+              <LogoMark width={40} height={39} />
             </Link>
             <button
               type="button"

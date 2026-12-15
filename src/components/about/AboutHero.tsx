@@ -29,7 +29,7 @@ export default function AboutHero({ services, establishedLabel }: Props) {
           <div className="absolute inset-0 flex flex-col justify-between p-12 px-14 text-ivory max-md:p-6 max-md:px-6">
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-[14px] text-ivory">
-                <LogoMark width={32} height={28} />
+                <LogoMark width={32} height={31} variant="ivory" />
                 <span className="eyebrow opacity-85">About the studio</span>
               </div>
               <span className="eyebrow opacity-85 max-md:hidden">

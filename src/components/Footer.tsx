@@ -33,7 +33,7 @@ export default function Footer({ siteName, tagline, legalEntity, offices }: Prop
         <div className="grid grid-cols-[2fr_1fr_1fr_1fr] gap-[60px] max-md:grid-cols-2 max-md:gap-10 max-[480px]:grid-cols-1 max-[480px]:gap-8">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <LogoMark width={36} height={31} />
+              <LogoMark width={36} height={35} />
               <span className="serif text-[40px] font-bold tracking-[-0.03em] leading-[0.95]">
                 {siteName}
               </span>

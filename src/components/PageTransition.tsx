@@ -39,7 +39,7 @@ export default function PageTransition() {
   return (
     <div className={cls} aria-hidden>
       <div className="pt-logo">
-        <LogoMark width={60} height={52} className="text-brass" />
+        <LogoMark width={60} height={58} variant="brass" />
       </div>
     </div>
   );

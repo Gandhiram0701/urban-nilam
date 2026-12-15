@@ -1,29 +1,44 @@
+import Image from "next/image";
+
+export type LogoVariant = "dark" | "ivory" | "brass";
+
 interface Props {
   width?: number;
   height?: number;
   className?: string;
   title?: string;
+  /** Pick the variant to match the backdrop. Defaults to "dark" (black). */
+  variant?: LogoVariant;
 }
 
-/** Urban Nilam geometric M mark — design.md §1. */
+const SRC: Record<LogoVariant, string> = {
+  dark: "/brand/mark-dark.png",
+  ivory: "/brand/mark-ivory.png",
+  brass: "/brand/mark-brass.png",
+};
+
+/**
+ * Urban Nilam brand mark. Renders the designer-supplied raster at the
+ * requested pixel dimensions. Three colour variants ship to cover dark,
+ * ivory and brass backdrops.
+ */
 export default function LogoMark({
   width = 28,
-  height = 24,
+  height = 27,
   className,
   title,
+  variant = "dark",
 }: Props) {
   return (
-    <svg
+    <Image
+      src={SRC[variant]}
       width={width}
       height={height}
-      viewBox="0 0 120 104"
-      fill="currentColor"
-      className={className}
+      alt={title ?? ""}
       role={title ? "img" : "presentation"}
       aria-label={title}
-    >
-      {title ? <title>{title}</title> : null}
-      <path d="M60 0 L16 28 L0 20 L0 100 L18 100 L18 44 L36 44 L36 100 L48 100 L48 36 L60 28 L72 36 L72 100 L84 100 L84 44 L102 44 L102 100 L120 100 L120 20 L104 28 Z" />
-    </svg>
+      className={className}
+      priority
+    />
   );
 }
