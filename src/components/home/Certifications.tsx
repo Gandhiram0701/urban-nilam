@@ -45,7 +45,7 @@ export default function Certifications({ certifications }: Props) {
         </div>
         <div className="flex items-center justify-between pt-7 max-md:flex-col max-md:items-start max-md:gap-3">
           <span className="font-body opacity-50" style={{ fontSize: "14px" }}>
-            — Regulatory memberships &amp; project approvals.
+            Regulatory memberships &amp; project approvals.
           </span>
           <Link href="/contact" className="eyebrow opacity-80">
             Request registrations →

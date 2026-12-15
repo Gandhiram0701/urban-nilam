@@ -182,7 +182,6 @@ type RawSettings = {
   whatsappNumber: string | null;
   phoneNumber: string | null;
   email: string | null;
-  enquiryResponseTime: string | null;
   legalEntity: string | null;
   offices:
     | Array<{

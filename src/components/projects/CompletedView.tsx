@@ -44,7 +44,7 @@ export default function CompletedView({ projects }: Props) {
                 </div>
               </div>
               <div>
-                <div className="eyebrow opacity-55 mb-4">— {p.location} · {p.type || "—"}</div>
+                <div className="eyebrow opacity-55 mb-4">{p.location} · {p.type || "-"}</div>
                 <h3 className="serif text-[64px] leading-[0.9] tracking-[-0.035em] m-0 mb-5 max-md:text-[26px]">
                   {p.name}
                 </h3>
@@ -54,7 +54,7 @@ export default function CompletedView({ projects }: Props) {
                 <div className="grid grid-cols-3 gap-10 border-t border-espresso/10 pt-7 max-md:gap-5">
                   <div>
                     <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>LAND</div>
-                    <div className="font-body text-[15px] tabular-nums">{p.landArea || "—"}</div>
+                    <div className="font-body text-[15px] tabular-nums">{p.landArea || "-"}</div>
                   </div>
                   <div>
                     <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>RERA</div>

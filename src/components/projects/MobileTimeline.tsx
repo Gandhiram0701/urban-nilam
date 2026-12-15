@@ -33,19 +33,20 @@ export default function MobileTimeline({ projects }: Props) {
   return (
     <section
       ref={sectionRef}
-      className="hidden max-md:block relative pl-10 max-w-[600px] mx-auto px-5"
+      className="hidden max-md:block relative max-w-[600px] mx-auto px-5"
     >
-      {/* Vertical track */}
-      <div
-        className="absolute top-0 bottom-0 w-[2px] bg-espresso/15"
-        style={{ left: "11px" }}
-      />
-      {/* Brass fill */}
-      <div
-        className="absolute top-0 w-[2px] bg-brass"
-        style={{ left: "11px", height: `${(carPct * 100).toFixed(1)}%` }}
-      />
-      <div className="relative flex flex-col gap-6 py-10">
+      <div className="relative flex flex-col gap-6 py-10 pl-10">
+        {/* Vertical track — scoped to the flex container so dots and track share one origin */}
+        <div
+          className="absolute top-0 bottom-0 w-[2px] bg-espresso/15"
+          style={{ left: "23px" }}
+          aria-hidden
+        />
+        <div
+          className="absolute top-0 w-[2px] bg-brass"
+          style={{ left: "23px", height: `${(carPct * 100).toFixed(1)}%` }}
+          aria-hidden
+        />
         {projects.slice(0, 6).map((p, i) => {
           const reached = carPct >= (i + 0.5) / n;
           return (
@@ -57,7 +58,7 @@ export default function MobileTimeline({ projects }: Props) {
               <span
                 className="absolute w-[14px] h-[14px] rounded-pill border border-ivory"
                 style={{
-                  left: "-33px",
+                  left: "-23px",
                   top: "22px",
                   background: reached ? "#9A7043" : "rgba(42,31,23,0.15)",
                   boxShadow: reached ? "0 0 0 4px rgba(154,112,67,0.15)" : "none",
@@ -83,8 +84,16 @@ export default function MobileTimeline({ projects }: Props) {
                 <h3 className="serif text-[24px] leading-[0.95] tracking-[-0.02em] mb-2">
                   {p.name}
                 </h3>
-                <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>
-                  {p.type || "—"} · {p.status || "—"}
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="eyebrow opacity-55" style={{ fontSize: "11px" }}>
+                    {p.type || "—"}
+                  </span>
+                  <span
+                    className="eyebrow inline-flex rounded-pill px-2 py-[2px] bg-espresso/8 text-espresso/80"
+                    style={{ fontSize: "10px" }}
+                  >
+                    {p.status || "—"}
+                  </span>
                 </div>
                 <p className="font-body opacity-75 mb-4" style={{ fontSize: "13px" }}>
                   {p.tagline || p.overview?.slice(0, 100)}

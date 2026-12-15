@@ -13,12 +13,12 @@ export default function DetailHero({ project: p }: Props) {
   return (
     <section className="px-10 pt-10 pb-16 max-w-content-max mx-auto max-md:px-5 max-md:pt-6">
       <Link href="/projects" className="eyebrow opacity-55 inline-block mb-10 hover:opacity-100">
-        ← [BACK TO INDEX]
+        ← Back to index
       </Link>
       <div className="grid grid-cols-[1.4fr_1fr] gap-[60px] items-end mb-10 max-md:grid-cols-1 max-md:gap-5">
         <div>
           <div className="eyebrow opacity-55 mb-6">
-            — {p.location} · {p.type || "—"}
+            {p.location} · {p.type || "-"}
           </div>
           <h1 className="serif text-[64px] leading-[0.9] tracking-[-0.035em] m-0 max-md:text-[26px]">
             <MaskReveal>{p.name}</MaskReveal>
@@ -31,7 +31,7 @@ export default function DetailHero({ project: p }: Props) {
             </p>
           ) : null}
           <div>
-            <StatusBadge label={p.status || "—"} />
+            <StatusBadge label={p.status || "-"} />
           </div>
         </div>
       </div>
@@ -51,8 +51,7 @@ export default function DetailHero({ project: p }: Props) {
           }}
         />
         <div className="absolute top-6 left-6 flex gap-2">
-          <StatusBadge label={`[${p.city.toUpperCase()}]`} />
-          {p.coords ? <StatusBadge label={p.coords} /> : null}
+          <StatusBadge label={p.city} />
         </div>
       </div>
     </section>

@@ -41,7 +41,7 @@ export default function SidebarNav() {
       className="sticky self-start max-md:static"
       style={{ top: "110px" }}
     >
-      <div className="eyebrow opacity-55 mb-6 max-md:hidden">[SECTIONS]</div>
+      <div className="eyebrow opacity-55 mb-6 max-md:hidden">Sections</div>
       <ul className="flex flex-col gap-0 max-md:hidden">
         {SECTIONS.map((s) => {
           const isActive = active === s.id;

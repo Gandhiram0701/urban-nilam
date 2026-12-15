@@ -10,14 +10,13 @@ interface Props {
 }
 
 const AUTO_ADVANCE_MS = 4500;
+const SWIPE_THRESHOLD = 40; // px
 
 /**
  * 3D perspective carousel — design.md §1.3, §6.6.
- * Cards transform relative to the active one:
- *   active (pos === 0): identity transform
- *   behind (pos < 0):   translateX(step×−30px) translateZ(step×−300px) scale(1−step×0.05) + brightness dim
- *   ahead  (pos > 0):   translateX(pos×100%), opacity fades
- * Auto-advances every 4500ms. Interval cleared on unmount.
+ * Audit cleanup: dropped the "[FEATURED · NN]" bracket eyebrow, the "NN / NN"
+ * slash counters, and the "[TYPE]" bracket labels. Added touch-swipe for
+ * mobile (audit §07 — carousel must swipe, not just arrow).
  */
 export default function DepthCarousel({ projects }: Props) {
   const router = useRouter();
@@ -25,11 +24,11 @@ export default function DepthCarousel({ projects }: Props) {
   const n = projects.length;
   const total = Math.max(n, 1);
   const hasProjects = n > 0;
+  const touchX = useRef<number | null>(null);
 
   const next = useCallback(() => setActive((a) => (a + 1) % total), [total]);
   const prev = useCallback(() => setActive((a) => (a - 1 + total) % total), [total]);
 
-  // Auto-advance
   useEffect(() => {
     if (!hasProjects) return;
     const id = window.setInterval(next, AUTO_ADVANCE_MS);
@@ -38,41 +37,47 @@ export default function DepthCarousel({ projects }: Props) {
 
   if (!hasProjects) return null;
 
-  const counter = `${String(active + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    if (Math.abs(dx) > SWIPE_THRESHOLD) (dx < 0 ? next : prev)();
+    touchX.current = null;
+  };
 
   return (
-    <section className="px-10 py-20 max-w-content-max mx-auto max-md:px-5 max-md:py-10">
-      <div className="flex items-baseline justify-between mb-10">
-        <div className="eyebrow opacity-50">[FEATURED · {String(n).padStart(2, "0")} PROJECTS]</div>
-        <div className="flex items-center gap-5">
-          <span className="eyebrow opacity-55 tabular-nums">{counter}</span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous project"
-              className="w-[46px] h-[46px] rounded-pill border border-espresso/25 cursor-pointer hover:bg-espresso/10 transition-colors"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next project"
-              className="w-[46px] h-[46px] rounded-pill border border-espresso/25 cursor-pointer hover:bg-espresso/10 transition-colors"
-            >
-              →
-            </button>
-          </div>
+    <section className="px-10 py-24 max-w-content-max mx-auto max-md:px-5 max-md:py-12">
+      <div className="flex items-baseline justify-between mb-12 max-md:mb-8">
+        <div className="eyebrow opacity-55">Featured projects</div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous project"
+            className="w-[46px] h-[46px] rounded-pill border border-espresso/25 cursor-pointer hover:bg-espresso/10 transition-colors"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next project"
+            className="w-[46px] h-[46px] rounded-pill border border-espresso/25 cursor-pointer hover:bg-espresso/10 transition-colors"
+          >
+            →
+          </button>
         </div>
       </div>
 
       <div
-        className="relative h-[640px] overflow-hidden max-md:h-[340px] max-[480px]:h-[280px]"
-        style={{ perspective: "1600px" }}
+        className="relative h-[560px] overflow-hidden max-md:h-[360px] max-[480px]:h-[300px]"
+        style={{ perspective: "1600px", touchAction: "pan-y" }}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
       >
         {projects.map((p, i) => {
-          // signed distance from active
           let pos = i - active;
           if (pos > n / 2) pos -= n;
           if (pos < -n / 2) pos += n;
@@ -100,9 +105,9 @@ export default function DepthCarousel({ projects }: Props) {
             <button
               key={p.slug}
               type="button"
-              aria-label={`${p.name} — view detail`}
+              aria-label={`${p.name}, view detail`}
               onClick={() => isActive && router.push(`/projects/${p.slug}`)}
-              className="absolute left-1/2 top-1/2 w-[520px] h-[580px] -translate-x-1/2 -translate-y-1/2 rounded-xl overflow-hidden cursor-pointer max-md:w-[260px] max-md:h-[320px]"
+              className="absolute left-1/2 top-1/2 w-[440px] h-[520px] -translate-x-1/2 -translate-y-1/2 rounded-xl overflow-hidden cursor-pointer max-md:w-[280px] max-md:h-[340px]"
               style={{
                 background: p.color,
                 transform: `translate(-50%, -50%) ${transform}`,
@@ -126,17 +131,14 @@ export default function DepthCarousel({ projects }: Props) {
                 }}
               />
               <div className="absolute inset-0 p-10 flex flex-col justify-between text-left max-md:p-5">
-                <div className="flex items-center justify-between">
-                  <span className="eyebrow opacity-85 tabular-nums" style={{ fontSize: "11px" }}>
-                    {String(p.n).padStart(2, "0")} / {String(n).padStart(2, "0")}
-                  </span>
-                  <span className="eyebrow opacity-85" style={{ fontSize: "11px" }}>
-                    [{(p.type || "—").toUpperCase()}]
+                <div className="flex items-center justify-end">
+                  <span className="eyebrow opacity-80" style={{ fontSize: "11px" }}>
+                    {p.type || ""}
                   </span>
                 </div>
                 <div>
                   <div className="eyebrow opacity-70 mb-3" style={{ fontSize: "11px" }}>
-                    — {p.location}
+                    {p.location}
                   </div>
                   <h3 className="serif text-[28px] leading-[0.95] tracking-[-0.02em] m-0 max-md:text-[20px]">
                     {p.name}

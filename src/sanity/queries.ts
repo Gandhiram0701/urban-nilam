@@ -13,7 +13,6 @@ export const SITE_SETTINGS_QUERY = /* groq */ `
   whatsappNumber,
   phoneNumber,
   email,
-  enquiryResponseTime,
   legalEntity,
   offices[]{
     name, city, address, coordinates, isHQ

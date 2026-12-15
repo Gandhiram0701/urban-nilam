@@ -12,7 +12,7 @@ const STORY_IMG =
   "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80";
 
 /** Story block — design.md §4.2. */
-export default function StoryBlock({ body, caption = "— HEAD OFFICE · COIMBATORE" }: Props) {
+export default function StoryBlock({ body, caption = "Head office · Coimbatore" }: Props) {
   return (
     <section className="px-10 py-[120px] pb-24 max-w-content-max mx-auto max-md:px-5 max-md:py-16">
       <div className="grid grid-cols-[1fr_1.4fr] gap-[100px] items-start max-md:grid-cols-1 max-md:gap-9">
@@ -21,13 +21,13 @@ export default function StoryBlock({ body, caption = "— HEAD OFFICE · COIMBAT
             className="h-[460px] rounded-md bg-cover bg-center max-md:h-[280px]"
             style={{ backgroundImage: `url(${STORY_IMG})` }}
           />
-          <div className="font-body opacity-55 mt-3 tracking-[0.1em]" style={{ fontSize: "12px" }}>
+          <div className="font-body opacity-55 mt-3" style={{ fontSize: "12px" }}>
             {caption}
           </div>
         </div>
         <div>
           <div className="eyebrow opacity-50 mb-8">
-            <MaskReveal>[ABOUT · STUDIO]</MaskReveal>
+            <MaskReveal>About the studio</MaskReveal>
           </div>
           <h2 className="serif text-[56px] leading-[0.95] tracking-[-0.03em] m-0 mb-12 max-md:text-[26px]">
             <MaskReveal>The Urban Nilam</MaskReveal>

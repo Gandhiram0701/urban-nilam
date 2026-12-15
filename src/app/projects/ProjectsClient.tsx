@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { getStatusGroup, type Project, type StatusGroup } from "@/types";
-import RoadMap from "@/components/projects/RoadMap";
-import MobileTimeline from "@/components/projects/MobileTimeline";
 import CompletedView from "@/components/projects/CompletedView";
 import OngoingView from "@/components/projects/OngoingView";
 import PlannedView from "@/components/projects/PlannedView";
@@ -61,46 +60,79 @@ export default function ProjectsClient({ initialProjects }: Props) {
     <>
       <section className="px-10 pt-20 pb-10 max-w-content-max mx-auto max-md:px-5 max-md:pt-14">
         <div className="eyebrow opacity-55 mb-6">
-          [ROADMAP · {String(counts.All).padStart(2, "0")} STOPS]
+          The road map · {counts.All} stops
         </div>
         <h1 className="serif text-[64px] leading-[0.9] tracking-[-0.035em] m-0 mb-6 max-md:text-[26px]">
           <MaskReveal>Drive the catalogue.</MaskReveal>
         </h1>
         <p className="font-body text-[18px] leading-[1.65] opacity-78 max-w-[560px] mb-10">
-          Scroll to travel the road — each stop opens into a full writeup.
+          Scroll to travel the road. Each stop opens into a full writeup.
         </p>
-        <div className="flex items-center gap-2 flex-wrap">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              className="eyebrow rounded-pill cursor-pointer transition-colors px-5 py-[10px] tabular-nums"
-              style={{
-                fontSize: "12px",
-                background: tab === t ? "#2A1F17" : "transparent",
-                color: tab === t ? "#F1EBDE" : "#2A1F17",
-                border: `1px solid ${tab === t ? "#9A7043" : "rgba(42,31,23,0.2)"}`,
-              }}
-            >
-              {t} [{String(counts[t]).padStart(2, "0")}]
-            </button>
-          ))}
-        </div>
+        <LayoutGroup id="projects-filter">
+          <div
+            className="flex items-center gap-2 max-md:flex-nowrap max-md:overflow-x-auto max-md:-mx-5 max-md:px-5 max-md:pb-2 flex-wrap"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {TABS.map((t) => {
+              const active = tab === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTab(t)}
+                  aria-pressed={active}
+                  className="eyebrow relative rounded-pill cursor-pointer px-5 min-h-[44px] inline-flex items-center gap-2 shrink-0 transition-colors"
+                  style={{
+                    fontSize: "12px",
+                    color: active ? "#F1EBDE" : "#2A1F17",
+                    border: `1px solid ${active ? "transparent" : "rgba(42,31,23,0.2)"}`,
+                  }}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      className="absolute inset-0 rounded-pill"
+                      style={{
+                        background: "#2A1F17",
+                        boxShadow: "0 0 0 3px rgba(154,112,67,0.18)",
+                        border: "1px solid #9A7043",
+                      }}
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                    />
+                  ) : null}
+                  <span className="relative">{t}</span>
+                  <span
+                    className="relative tabular-nums rounded-pill px-2 transition-colors"
+                    style={{
+                      fontSize: "11px",
+                      background: active ? "#9A7043" : "rgba(42,31,23,0.08)",
+                      color: active ? "#F1EBDE" : "inherit",
+                    }}
+                  >
+                    {counts[t]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
       </section>
 
-      {tab === "All" ? (
-        <>
-          <RoadMap projects={initialProjects.slice(0, 6)} />
-          <MobileTimeline projects={initialProjects.slice(0, 6)} />
-        </>
-      ) : null}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={tab}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {tab === "Completed" ? <CompletedView projects={grouped.completed} /> : null}
+          {tab === "Ongoing" ? <OngoingView projects={grouped.ongoing} /> : null}
+          {tab === "Planned" ? <PlannedView projects={grouped.planned} /> : null}
 
-      {tab === "Completed" ? <CompletedView projects={grouped.completed} /> : null}
-      {tab === "Ongoing" ? <OngoingView projects={grouped.ongoing} /> : null}
-      {tab === "Planned" ? <PlannedView projects={grouped.planned} /> : null}
-
-      <FlatIndex projects={filtered} />
+          <FlatIndex projects={filtered} />
+        </motion.div>
+      </AnimatePresence>
     </>
   );
 }

@@ -136,7 +136,6 @@ docs.push({
   whatsappNumber: siteSettings.whatsapp,
   phoneNumber: siteSettings.phone || undefined,
   email: siteSettings.email,
-  enquiryResponseTime: "We reply within one working day.",
   offices: siteSettings.offices.map((o, i) => ({
     _key: `off-${i}`,
     _type: "office",

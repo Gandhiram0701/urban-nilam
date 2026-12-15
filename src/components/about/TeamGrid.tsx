@@ -18,7 +18,7 @@ export default function TeamGrid({ team }: Props) {
           The people, briefly.
         </h2>
         <span className="eyebrow opacity-55" style={{ fontSize: "12px" }}>
-          — FULLER BIOS «CONFIRM»
+          Fuller bios coming soon
         </span>
       </div>
       <div className="grid grid-cols-4 gap-[30px] max-md:grid-cols-2 max-md:gap-5 max-[480px]:grid-cols-1">
@@ -30,13 +30,13 @@ export default function TeamGrid({ team }: Props) {
                 style={{ background: "#E9E1CE" }}
               >
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="serif text-[72px] opacity-35 tabular-nums">
+                  <span className="serif text-[72px] opacity-35">
                     {m.initials}
                   </span>
                 </div>
                 {m.isFounder ? (
                   <span className="absolute top-3 left-3 eyebrow bg-ivory/85 backdrop-blur-[6px] rounded-pill px-2 py-1" style={{ fontSize: "10px" }}>
-                    [FOUNDER]
+                    Founder
                   </span>
                 ) : null}
               </div>
@@ -51,9 +51,7 @@ export default function TeamGrid({ team }: Props) {
               className="aspect-[3/4] rounded-sm border border-dashed border-espresso/25 flex items-center justify-center p-6 text-center"
             >
               <span className="eyebrow opacity-55" style={{ fontSize: "11px" }}>
-                «CONFIRM»
-                <br />
-                Team bios coming
+                Team bios coming soon
               </span>
             </div>
           )

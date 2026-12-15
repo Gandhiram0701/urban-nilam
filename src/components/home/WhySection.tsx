@@ -6,32 +6,46 @@ interface Props {
   pillars: Pillar[];
 }
 
-/** Why Urban Nilam 3-pillar grid — design.md §1.6, prototype lines 420-448. */
+/** Strip legacy bracket/number grammar from a pillar tag → sentence case. */
+function cleanTag(tag: string): string {
+  const inner = tag.replace(/[[\]]/g, "").trim();
+  // Drop a leading "01 · " index if present; keep the human phrase.
+  const parts = inner.split("·").map((s) => s.trim());
+  const phrase = parts.length > 1 && /^\d+$/.test(parts[0]) ? parts.slice(1).join(" · ") : inner;
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1).toLowerCase();
+}
+
+/** Why Urban Nilam — the three worries, answered (audit §08 "Keep"). */
 export default function WhySection({ pillars }: Props) {
   return (
-    <section className="px-10 py-[140px] max-w-content-max mx-auto max-md:px-5 max-md:py-16">
+    <section className="px-10 py-[120px] max-w-content-max mx-auto max-md:px-5 max-md:py-16">
       <SectionHeader
-        eyebrow="[WHY · URBAN NILAM]"
+        eyebrow="Why Urban Nilam"
+        eyebrowVariant="title"
         heading="Three worries,"
         italicPhrase="answered up front."
         headingSize={44}
         body="Buying land is mostly a series of questions with no polite way to ask them. We answer them before you have to."
       />
-      <div className="grid grid-cols-3 gap-0 border-t border-b border-espresso/15 max-md:grid-cols-2 max-[480px]:grid-cols-1">
+      <div className="grid grid-cols-3 gap-0 border-t border-b border-espresso/15 max-md:grid-cols-1">
         {pillars.map((p, i) => {
           const Icon = PILLAR_ICONS[p.iconKey] ?? PILLAR_ICONS.title;
           return (
             <div
               key={p.tag}
-              className="p-12 border-r border-espresso/15 last:border-r-0 max-md:p-7 max-md:[&:nth-child(2n)]:border-r-0 max-[480px]:border-r-0"
+              className={`p-12 border-r border-espresso/15 last:border-r-0 max-md:p-7 max-md:border-r-0 ${
+                i > 0 ? "max-md:border-t max-md:border-espresso/15" : ""
+              }`}
               style={{ animationDelay: `${i * 0.12}s` }}
             >
-              <Icon className="mb-8" />
-              <div className="eyebrow opacity-55 mb-[14px]">{p.tag}</div>
-              <h3 className="serif text-[28px] leading-[1.05] tracking-[-0.02em] mb-5 max-md:text-[22px]">
+              <Icon className="mb-6" />
+              <div className="eyebrow opacity-65 mb-3" style={{ fontSize: "12px" }}>
+                {cleanTag(p.tag)}
+              </div>
+              <h3 className="serif text-[26px] leading-[1.1] tracking-[-0.02em] mb-4 max-md:text-[22px]">
                 {p.title}
               </h3>
-              <p className="font-body text-[15px] leading-[1.7] opacity-78 m-0">
+              <p className="font-body text-[15px] leading-[1.65] opacity-78 m-0">
                 {p.body}
               </p>
             </div>

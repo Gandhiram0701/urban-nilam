@@ -14,7 +14,7 @@ export default function MarqueeBand({ text }: Props) {
         {text}
       </span>
       <span className="serif italic opacity-40 text-[64px] leading-[1] tracking-[-0.03em] max-md:text-[20px]">
-        — Urban Nilam
+        · Urban Nilam
       </span>
     </div>
   );

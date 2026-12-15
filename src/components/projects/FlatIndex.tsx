@@ -31,10 +31,10 @@ export default function FlatIndex({ projects }: Props) {
               {p.location}
             </span>
             <span className="eyebrow opacity-55 max-md:hidden" style={{ fontSize: "12px" }}>
-              {p.type || "—"}
+              {p.type || "-"}
             </span>
             <span className="eyebrow opacity-55 max-md:hidden" style={{ fontSize: "12px" }}>
-              {p.status || "—"}
+              {p.status || "-"}
             </span>
             <span className="opacity-55 group-hover:opacity-100 transition-opacity max-md:hidden">→</span>
           </Link>

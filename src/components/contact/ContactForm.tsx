@@ -59,7 +59,7 @@ export default function ContactForm({
     }
     // Wave 2 fallback — no Formspree endpoint yet.
     fireEvent("enquiry_submit", { source: "contact-form-fallback", projectType: data.projectType });
-    alert("Thanks — we'll be in touch within one working day.");
+    alert("Thanks. We'll be in touch within one working day.");
     reset();
   };
 
@@ -141,12 +141,12 @@ export default function ContactForm({
           {isSubmitting ? "Sending…" : submitLabel}
         </PillButton>
         <span className="eyebrow opacity-55" style={{ fontSize: "11px" }}>
-          — {footnote}
+          {footnote}
         </span>
       </div>
       {isSubmitSuccessful ? (
         <div className="eyebrow text-brass pt-2" style={{ fontSize: "12px" }}>
-          Thanks — we received your note.
+          Thanks. We received your note.
         </div>
       ) : null}
     </form>

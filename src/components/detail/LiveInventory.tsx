@@ -34,10 +34,10 @@ export default function LiveInventory({ project: p }: Props) {
   if (!show) {
     return (
       <div id="inventory" className="py-24 border-b border-espresso/8 max-md:py-12">
-        <div className="eyebrow opacity-55 mb-7">[02 · INVENTORY]</div>
+        <div className="eyebrow opacity-55 mb-7">Inventory</div>
         <p className="serif text-[28px] leading-[1.3] opacity-70 max-w-[760px]">
           {p.status === "Delivered" || p.status === "Sold out"
-            ? "Fully handed over — no live inventory to track."
+            ? "Fully handed over. No live inventory to track."
             : "Inventory will go live when the project opens for sale."}
         </p>
       </div>
@@ -47,11 +47,11 @@ export default function LiveInventory({ project: p }: Props) {
   return (
     <div id="inventory" className="py-24 border-b border-espresso/8 max-md:py-12">
       <div className="flex items-baseline justify-between mb-7 max-md:flex-col max-md:gap-3">
-        <div className="eyebrow opacity-55">[02 · LIVE INVENTORY]</div>
+        <div className="eyebrow opacity-55">Live inventory</div>
         <div className="inline-flex items-center gap-2">
           <LiveIndicator size="sm" />
-          <span className="eyebrow opacity-55 tabular-nums" style={{ fontSize: "11px" }}>
-            LIVE · UPDATED {elapsed}s AGO
+          <span className="eyebrow opacity-55" style={{ fontSize: "11px" }}>
+            Updated {elapsed}s ago
           </span>
         </div>
       </div>
@@ -61,17 +61,17 @@ export default function LiveInventory({ project: p }: Props) {
             {sold.toLocaleString("en-IN")}
           </div>
           <div className="eyebrow opacity-55 mt-4" style={{ fontSize: "11px" }}>
-            SQFT SOLD
+            Sqft sold
           </div>
         </div>
         <div>
-          <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>OF TOTAL</div>
+          <div className="eyebrow opacity-55 mb-2" style={{ fontSize: "11px" }}>Of total</div>
           <div className="serif text-[32px] leading-[1] tabular-nums mb-3">
             {p.totalSqft} sqft
           </div>
           <div className="flex items-baseline justify-between mb-3">
             <span className="eyebrow opacity-55" style={{ fontSize: "11px" }}>
-              PERCENT CLEARED
+              Percent cleared
             </span>
             <span className="serif text-brass text-[32px] tabular-nums">
               {percent.toFixed(1)}%
@@ -79,7 +79,7 @@ export default function LiveInventory({ project: p }: Props) {
           </div>
           <ProgressBar percentage={percent} transitionDuration="0.6s" />
           <p className="font-body text-[14px] leading-[1.5] opacity-78 mt-7">
-            Reserve a plot in the current release — we hold selections for 72 hours while
+            Reserve a plot in the current release. We hold selections for 72 hours while
             diligence runs on your side.
           </p>
           <div className="mt-5">

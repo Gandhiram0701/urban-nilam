@@ -22,7 +22,6 @@ export const siteSettings = defineType({
     defineField({ name: "whatsappNumber", type: "string", title: "WhatsApp (international format)", description: "e.g. +919841296576", validation: (r) => r.required(), fieldset: "contact" }),
     defineField({ name: "phoneNumber", type: "string", title: "Office phone", description: "Blank → Contact 'Call' CTA hidden.", fieldset: "contact" }),
     defineField({ name: "email", type: "string", title: "Email", fieldset: "contact" }),
-    defineField({ name: "enquiryResponseTime", type: "string", title: "Enquiry response time copy", initialValue: "We reply within one working day.", fieldset: "contact" }),
     defineField({ name: "offices", type: "array", of: [{ type: "office" }], title: "Offices", validation: (r) => r.min(1), fieldset: "contact" }),
     defineField({ name: "socialLinks", type: "array", of: [{ type: "socialLink" }], title: "Social links", fieldset: "contact" }),
 

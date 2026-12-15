@@ -14,10 +14,13 @@
   --color-brass: #9A7043;
   --color-card: #E9E1CE;
 
-  /* --- font families ----------------------------------------------------*/
-  --font-grotesk: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
-  --font-mono: var(--font-spacilo-mono), var(--font-dm-sans), system-ui, sans-serif;
+  /* --- font families (audit §03 — two-voice system) ---------------------*/
+  /* Display serif. Token name kept as `--font-grotesk` to avoid churning
+     every `.serif` / font-grotesk consumer; the VALUE is now Lora. */
+  --font-grotesk: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-mulish), system-ui, sans-serif;
+  /* Mono reserved for genuine data only (plot dimensions, IDs, prices). */
+  --font-mono: var(--font-spacilo-mono), var(--font-mulish), system-ui, sans-serif;
 
   /* --- content constraints (design.md §4) -------------------------------*/
   --spacing-content-max: 1440px;
@@ -58,15 +61,25 @@ a { color: inherit; text-decoration: none; }
 /* Tabular numerals utility */
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* Serif-marker class (grotesk display) — legacy convention in design.md §3 */
-.serif { font-family: var(--font-grotesk); font-weight: 700; letter-spacing: -0.02em; }
+/* Display serif marker (Lora). Headlines carry the warmth (audit §03). */
+.serif { font-family: var(--font-grotesk); font-weight: 600; letter-spacing: -0.02em; }
 .mono  { font-family: var(--font-body); }
+
+/* Running label (audit §03): sentence-case, humanist sans, gentle tracking.
+   No more all-caps machine tracking — that read as code. */
 .eyebrow {
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Genuine data only — plot dimensions, IDs, prices. The ONE place mono lives. */
+.data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
 }
 
 /* =========================================================================
@@ -115,6 +128,10 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   display: inline-block;
   overflow: hidden;
+  /* Keep descenders of italic glyphs (g, p, y, j, q) from being clipped by
+     overflow:hidden. Pad bottom + inner margin so the baseline stays put. */
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 .mask-reveal .mask-inner {
   display: inline-block;

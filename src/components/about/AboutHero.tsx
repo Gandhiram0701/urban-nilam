@@ -30,9 +30,9 @@ export default function AboutHero({ services, establishedLabel }: Props) {
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-[14px] text-ivory">
                 <LogoMark width={32} height={28} />
-                <span className="eyebrow opacity-85">[ABOUT · STUDIO]</span>
+                <span className="eyebrow opacity-85">About the studio</span>
               </div>
-              <span className="eyebrow opacity-85 tabular-nums max-md:hidden">
+              <span className="eyebrow opacity-85 max-md:hidden">
                 {establishedLabel}
               </span>
             </div>
@@ -45,14 +45,14 @@ export default function AboutHero({ services, establishedLabel }: Props) {
                 </MaskReveal>
               </h1>
               <div>
-                <div className="eyebrow opacity-75 mb-5">— WHAT WE DO</div>
+                <div className="eyebrow opacity-75 mb-5">What we do</div>
                 <div className="flex flex-col gap-1">
                   {services.map((s, i) => (
                     <div
                       key={s}
                       className="grid grid-cols-[40px_1fr] gap-3 py-3 items-baseline border-b border-ivory/20"
                     >
-                      <span className="font-body opacity-60 tabular-nums tracking-[0.16em]" style={{ fontSize: "12px" }}>
+                      <span className="data opacity-60" style={{ fontSize: "12px" }}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="serif text-[22px] tracking-[-0.01em]">
